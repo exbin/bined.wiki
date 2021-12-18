@@ -6,7 +6,7 @@ BinEd is editor for binary files or other general data.
 
 In basic mode, data are shown as matrix of numeric codes and also as regular text at the same time.
 
-[overview]
+![Editor Screenshot](images/editor_screenshot.png)
 
 Application consists of (from top to bottom):
 
@@ -15,6 +15,8 @@ Application consists of (from top to bottom):
 * Toolbar strip with quick action buttons (optionally with captions)
 * Main data area
 * Status bar showing currently selected encoding, cursor position and other states.
+
+![About Dialog](images/about_dialog.png)
 
 # View options
 
@@ -40,6 +42,10 @@ In status bar cursor position can be shown using different base to code type.
 Row starts optionally by row position. Row position can be represented by numbers in octal, decimal or hexadecimal base independent on code base.
 
 Optionally there is header, which represents position offset for the particular code on the given row.
+
+# Status Bar
+
+
 
 # Encoding
 
