@@ -4,6 +4,8 @@ BinEd is free and open source hexadecimal stand-alone viewer/editor written in J
 
 **Manual is under construction!**
 
+See. https://github.com/exbin/bined/wiki for sources or to fix errors
+
 Example look of the application's GUI
 
 ![Editor Screenshot](images/editor_screenshot.png)
@@ -88,12 +90,14 @@ Application also accepts few command line parameters, like for opening specific 
 
 In basic mode, data are shown as matrix of numeric codes and also as regular text at the same time.
 
+![Main Window](images/main_window.png)
+
 Application consists of (from top to bottom):
 
 * Window header with icon, application name and optionally name of the currently opened file
 * Main menu strip with menu items for working with file, data editing, view options, tools and application help
-* Toolbar strip with quick action buttons (optionally with captions)
-* Main data area
+* Toolbar strip with quick action buttons, optionally with captions
+* Main data area, optionally on right side with values / content analysis panel
 * Status bar showing currently selected encoding, cursor position and other states.
 
 # Editing file
@@ -101,6 +105,10 @@ Application consists of (from top to bottom):
 
 
 # View options
+
+## Choose font
+
+![Select Font Dialog](images/select_font_dialog.png)
 
 ## View modes
 
@@ -141,21 +149,25 @@ User can set list of encodings available for quick switching in encodings manage
 
 It's possible to move/reorder encodings in the list and add another encoding.
 
-[add_encoding_dialog]
+![Add encodins dialog](images/add_encodings_dialog.png)
 
 Encodings can be filtered by name and/or country code.
 
 Active encoding can be either selected by popup menu or cycled through by single click.
 
-# Layout
+# Options Dialog
+
+![Options Dialog](images/options_dialog.png)
+
+## Layout
 
 Layout options specify positions of the printed data. Primary capability is to specify size and frequency of spacing between characters.
 
-# Decorations
+## Decorations
 
 Decoration options allow specifying additional cosmetic entities, namely lines and shapes.
 
-# Colors
+## Colors
 
 It is possible to specify colors of text, background, decorations and make it specific for areas like selection or found matches.
 
