@@ -15,10 +15,9 @@ Example look of the application's GUI
 * Data as hexadecimal codes and text preview
 * Insert and overwrite edit modes
 * Support for selection and clipboard actions
-* Scrollbars fixed or optional, character/line or pixel precision
 * Support for showing unprintable/whitespace characters
 * Support for undo/redo
-* Support for encoding selection
+* Support for charset/encoding selection
 * Codes can be also binary, octal or decimal
 * Searching for text / hexadecimal code with matching highlighting
 * Support for huge files
@@ -88,7 +87,7 @@ To start the application directly, there are multiple options. See the directory
 
 You can start "bined.exe" on MS Windows systems or on systems with Windows emulation (for example via Wine) installed.
 
-"bines.sh" is a simple script which should work on Linux or Mac OSX systems. It might be necessary to assign execution bit on the file (for example via "chmod +x bined.sh" command).
+"bined.sh" is a simple script which should work on Linux or Mac OSX systems. It might be necessary to assign execution bit on the file (for example via "chmod +x bined.sh" command).
 
 On some systems it might be also possible to execute "bined.jar" depending on how and which variant of the Java is installed.
 
@@ -100,7 +99,7 @@ Application also accepts few command line parameters, like for opening specific 
 
 # Main Window
 
-In basic mode, data are shown as matrix of numeric codes and also as regular text at the same time.
+BinEd is desktop application with typical layout.
 
 ![Main Window](images/main_window.png)
 
@@ -109,8 +108,107 @@ Application consists of (from top to bottom):
 * Window header with icon, application name and optionally name of the currently opened file
 * Main menu strip with menu items for working with file, data editing, view options, tools and application help
 * Toolbar strip with quick action buttons, optionally with captions
-* Main data area, optionally on right side with values / content analysis panel
-* Status bar showing currently selected encoding, cursor position and other states.
+* Optionally tab strip with currently opened files
+* Main data area, optionally with content parsing panel on right side
+* Optionally status bar showing currently selected encoding, cursor position and other states
+
+## Menu
+
+Main menu provides main access to available actions.
+
+![File Menu](images/file_menu.png)
+
+File menu contains actions to handle basic work with files:
+
+* Opening, closing and saving files
+* List of recently used files
+
+## Toolbar
+
+Toolbar provides access to some of typically used actions.
+
+* You can toggle code type between binary, octal, decimal and hexadecimal
+* You can toggle visibility of unprintable characters
+
+## Code Area
+
+In basic mode, data are shown as matrix of numeric codes and also as regular text at the same time.
+
+Optionally there is header, which represents position offset for the particular code on the given column.
+
+Row starts optionally by row position. Row position can be represented by numbers in octal, decimal or hexadecimal base independent on code base.
+
+Popup menu is available with actions which depends on which section of the code area was clicked on.
+
+## Parsing Panel
+
+Content parsing panel provides analysis of the data at the cursor position. Parsing panel can be shown/hidden with:
+
+    Menu / View / Show Parsing Panel
+
+Currently, only simple list of values is available. Values are updated when cursor in code area is moved.
+
+It's possible to edit the values and overwrite content of the document on the cursor position with ENTER key.
+
+Values panel supports options for big and little endian - this affects order of bytes for multibyte values.
+Support for signed and unsigned variants of some values - first bit is typically used for negativity sign.
+
+## Status Bar
+
+Status bar is bottom section of the main window.
+
+![Status Bar](images/status_bar.png)
+
+It has following 5 sections - from left to right.
+
+### Current Encoding
+
+Left click cycles throw set list of encodings.
+
+Popup menu provides ability to select specific encoding from the list or to manage it.
+
+### Document Size
+
+Shows document size in specific code type and in brackets difference to size of the saved document.
+
+If there is selection active in the document then it shows size of the selection to size of the document.
+
+Tooltip shows document size in all three code types.
+
+Popup menu allows selecting code type or to copy the value.
+
+### Cursor Position
+
+Shows current position of the cursor in the document as position in the document and position in the code.
+
+If there is selection active in the document then it shows start and end position of the selection.
+
+Tooltip shows cursor position in all three code types.
+
+Popup menu allows selecting code type or to copy the value.
+
+### Memory Mode
+
+Shows currently used memory mode.
+
+Modes are:
+
+* Delta Memory Mode
+* RAM Memory Mode
+
+Tooltip shows full name of the memory mode.
+
+Popup menu allows switching memory mode. This will close the document and reopen it in selected mode.
+
+### Edit Mode
+
+Following edit modes are supported:
+
+* RO - Document is in read-only mode and cannot be edited
+* INS - In insert mode edit operation inserts data to current cursor position
+* OVR - In overwrite mode edit operations replaces data at the current cursor position
+
+It's possible to switch between insert and overwrite with single click on the status bar or with INSERT key
 
 # Editing File
 
@@ -130,71 +228,11 @@ When done with editing operations, save file:
 
     Menu / File / Save
 
-# Code Area
+## Undo support
 
-Row starts optionally by row position. Row position can be represented by numbers in octal, decimal or hexadecimal base independent on code base.
+If changes you made to the file is not what you wanted to do, you can revert some number of last edit actions you performed.
 
-Optionally there is header, which represents position offset for the particular code on the given row.
-
-# Values Panel
-
-
-# Status Bar
-
-Status bar is bottom section of the main window.
-
-![Status Bar](images/status_bar.png)
-
-It has following 5 sections - from left to right.
-
-## Current Encoding
-
-Left click cycles throw set list of encodings.
-
-Popup menu provides ability to select specific encoding from the list or to manage it.
-
-## Document Size
-
-Shows document size in specific code type and in brackets difference to size of the saved document.
-
-If there is selection active in the document then it shows size of the selection to size of the document.
-
-Tooltip shows document size in all three code types.
-
-Popup menu allows selecting code type or to copy the value.
-
-## Cursor Position
-
-Shows current position of the cursor in the document as position in the document and position in the code.
-
-If there is selection active in the document then it shows start and end position of the selection.
-
-Tooltip shows cursor position in all three code types.
-
-Popup menu allows selecting code type or to copy the value.
-
-## Memory Mode
-
-Shows currently used memory mode.
-
-Modes are:
-
-* Delta Memory Mode
-* RAM Memory Mode
-
-Tooltip shows full name of the memory mode.
-
-Popup menu allows switching memory mode. This will close the document and reopen it in selected mode.
-
-## Edit Mode
-
-Following edit modes are supported:
-
-* RO - Document is in read-only mode and cannot be edited
-* INS - In insert mode edit operation inserts data to current cursor position
-* OVR - In overwrite mode edit operations replaces data at the current cursor position
-
-It's possible to switch between insert and overwrite with single click on the status bar or with INSERT key
+TODO
 
 # Tools
 
@@ -344,35 +382,44 @@ In default mode (0, 0) row positions will have as many digits as needed for curr
 
 ## Layout
 
-Layout options specify positions of the printed data. Primary capability is to specify size and frequency of spacing between characters.
+Multiple layout profiles are supported. You can define your own or use one from templates.
 
 ![Layout Profiles Options](images/layout_profiles_options.png)
+
+Layout options specify positions of the printed data. Primary capability is to specify size and frequency of spacing between characters.
 
 ![Add Layout Profile](images/add_layout_dialog.png)
 
 ## Decorations
 
-Decoration options allow specifying additional cosmetic entities, namely lines and shapes.
+Multiple decoration profiles are supported. You can define your own or use one from templates.
 
 ![Theme Profiles Options](images/theme_profiles_options.png)
+
+Decoration options allow specifying additional cosmetic entities, namely lines and shapes.
 
 ![Add Theme Profile](images/add_theme_dialog.png)
 
 ## Colors
 
-It is possible to specify colors of text, background, decorations and make it specific for areas like selection or found matches.
+Multiple color profiles are supported. You can define your own or use one from templates. 
 
 ![Colors Profiles Options](images/colors_profiles_options.png)
+
+It is possible to specify colors of text, background, decorations and make it specific for areas like selection or found matches.
+If color is not specified, default color from current Look and Feel is used.
 
 ![Add Colors Profile](images/add_colors_dialog.png)
 
 # Help
 
+Help for the application is available on the project's website and current version is also included with the application.
+
 ## Check for Updates
 
 It's possible to check if newer version of the stable version of the application is available.
 
-    Help / Check for Update
+    Menu / Help / Check for Update
 
 Check is performed automatically at the start of the application unless disabled in options:
 
@@ -386,4 +433,14 @@ Automatic update is currently not supported.
 
 ## About dialog
 
+You can show basic information about application with:
+
+    Menu / Help / About
+
 ![About Dialog](images/about_dialog.png)
+
+## License
+
+Project uses Apache License 2.0, see:
+
+https://www.apache.org/licenses/LICENSE-2.0
