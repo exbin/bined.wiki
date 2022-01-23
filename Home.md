@@ -34,7 +34,7 @@ https://bined.exbin.org
 
 ## Requirements
 
-Application can be executed on any platform supported for Java 8, including Microsoft Windows, Mac OS / Mac OSX, variants of Linux or BSD. It might be also ok to use any older version of the Java.
+Application can be executed on any platform supported by Java 8, including Microsoft Windows, Mac OS / Mac OSX, variants of Linux or BSD and application should have the same minimum requirements as Java. It might be also ok to use any newer version of the Java.
 
 For instruction on how to install Java on your operating system please search on Internet or visit:
 
@@ -56,9 +56,21 @@ For other operating systems please use general ZIP variant / file. It can be als
 
 ## Installation
 
-Installation package for Windows is typical wizard dialog (created with Nullsoft NSIS tool). Specify in which directory you want to install the application or use default. It will also create shortcuts in start menu in ExBin Project folder. 
+Installation package for Windows is typical wizard dialog (created with Nullsoft NSIS tool).
 
-Installation on Linux depends on the variant of the system. Some systems allow to perform the installation with simple execution of the downloaded file. Alternatively you might need to use shell commands: 
+![Main Window](images/bined_windows_installer.png)
+
+It will also create shortcuts in start menu in ExBin Project folder.
+
+![Main Window](images/bined_windows_installer-2.png)
+
+Specify in which directory you want to install the application or use default.
+
+![Main Window](images/bined_windows_installer-3.png)
+
+Installation on Linux depends on the variant of the system. Some systems allow to perform the installation with simple execution of the downloaded file.
+
+Alternatively you might need to use shell commands: 
 
 For Debian-based systems command might be:
 
@@ -104,19 +116,28 @@ Application consists of (from top to bottom):
 
 To create new file use:
 
-Menu / File / New
+    Menu / File / New
 
 To edit file use:
 
-Menu / File / Open
+    Menu / File / Open
 
-File is show as a code area as a sequence of codes and preview characters:
+File is show as code area as a sequence of codes and preview characters:
+
+You can edit numerical codes, or you can edit preview characters via keyboard or using available actions.
+
+When done with editing operations, save file:
+
+    Menu / File / Save
 
 # Code Area
 
 Row starts optionally by row position. Row position can be represented by numbers in octal, decimal or hexadecimal base independent on code base.
 
 Optionally there is header, which represents position offset for the particular code on the given row.
+
+# Values Panel
+
 
 # Status Bar
 
@@ -126,13 +147,13 @@ Status bar is bottom section of the main window.
 
 It has following 5 sections - from left to right.
 
-## Currently used encoding
+## Current Encoding
 
 Left click cycles throw set list of encodings.
 
 Popup menu provides ability to select specific encoding from the list or to manage it.
 
-## Document size
+## Document Size
 
 Shows document size in specific code type and in brackets difference to size of the saved document.
 
@@ -142,7 +163,7 @@ Tooltip shows document size in all three code types.
 
 Popup menu allows selecting code type or to copy the value.
 
-## Cursor position
+## Cursor Position
 
 Shows current position of the cursor in the document as position in the document and position in the code.
 
@@ -152,7 +173,7 @@ Tooltip shows cursor position in all three code types.
 
 Popup menu allows selecting code type or to copy the value.
 
-## Memory mode
+## Memory Mode
 
 Shows currently used memory mode.
 
@@ -165,8 +186,67 @@ Tooltip shows full name of the memory mode.
 
 Popup menu allows switching memory mode. This will close the document and reopen it in selected mode.
 
-## Edit mode
+## Edit Mode
 
+Following edit modes are supported:
+
+* RO - Document is in read-only mode and cannot be edited
+* INS - In insert mode edit operation inserts data to current cursor position
+* OVR - In overwrite mode edit operations replaces data at the current cursor position
+
+It's possible to switch between insert and overwrite with single click on the status bar or with INSERT key
+
+# Tools
+
+## Go to Position
+
+Use this action to move cursor to specific position:
+
+    Menu / Edit / Go To
+
+![Go To Dialog](images/go_to_dialog.png)
+
+You can specify position relative to current position, start or end of the document.
+Position can be specified in octal, decimal or hexadecimal base.
+
+## Find or Replace Data
+
+Use this action to find specific text or sequence of codes:
+
+    Menu / Edit / Find
+    Menu / Edit / Replace
+
+This will open quick search bar:
+
+![Find Text Dialog](images/search_bar.png)
+
+You can enter searched text or data and toggle match case and highlighting mode buttons.
+
+You can switch between multiple matches if found.
+
+Options button opens dialog with additional options:
+
+![Find Text Dialog](images/find_text_dialog.png)
+
+## Insert Data Action
+
+Use this action to insert data to current position:
+
+    Menu / Edit / Insert Data
+
+Data will be inserted or will replace previous data depending on the current edit mode.
+
+![Insert Data Dialog](images/insert_data_dialog.png)
+
+Length can be specified in octal, decimal or hexadecimal base.
+
+## Compare Files Action
+
+Use this action to compare content of two files:
+
+    Menu / Tools / Compare Files
+
+![Insert Data Dialog](images/compare_files_dialog.png)
 
 # View Options
 
@@ -174,20 +254,20 @@ Popup menu allows switching memory mode. This will close the document and reopen
 
 * Code Matrix - Show matrix of codes representing data of the file
 * Text Preview - Show textual characters representing data using currently selected encoding
-* Dual - Show both code matrix and text preview next to each other
+* Dual - Show both code matrix and text preview next to each other (default)
 
-## Code type
+## Code Type
 
 * Binary - shows data as numbers of the base 2. This mode is useful to show actual bits of the data. Values are in range 0 - 11111111
-* Decimal - Shows each data byte as decimal value in the range 0 - 255 in typical form which most people is used to
+* Decimal - Shows each data byte as decimal value in the range 0 - 255 in typical form which most people are used to
 * Octal - Each byte is represented as three values of the base 8, therefore in range 0 - 377. Each figure represents up to 3 bits
 * Hexadecimal - Most commonly used form for technical purposes as each byte is represented as two figures of base 16. Value 10 to 15 are shown as alphabet letters A to F which can be optionally of lower or upper case. Each figure represent 4 bits
 
-## Position code type
+## Position Code Type
 
-In status bar cursor position can be shown using different base to code type.
+In left side of the code area there are shown position in the file. It's possible to choose code type for this position as octal, decimal or hexadecimal.
 
-## Hex characters case
+## Hex Characters Case
 
 In hex code type codes above 10 are shown as characters A to F. You can choose if this codes will be upper or lower case.
 
@@ -203,22 +283,32 @@ This provides option to print substitute characters with different color instead
 
 ## Code Colorization
 
+This option provides ability to print some codes with different colors.
+
+Currently, only single mode is available:
+
+* Control codes: 00h to 1Fh
+* Upper codes: 80h to FFh
 
 ## Choose Font
 
 You can change font used in code area.
 
-Menu / Tools / Set Font
+    Menu / Tools / Set Font
 
-Options / Appearance / Text Font
+    Options / Appearance / Text Font
 
 ![Select Font Dialog](images/select_font_dialog.png)
 
+You can select specific family of the font, size in pixels, style parameters like bold and italic.
+
+In preview section you can see how the selected font will look, or you can enter other text of your choice there.
+
 ## Encoding
 
-Text preview section is showing data decoded to textual characters according to currently selected encoding. Java supports universal UNICODE encodings as well as various ISO and platform specific encodings often tailored for specific country/language.
+Text preview section is showing data decoded to textual characters according to currently selected encoding. Method of conversion between RAW data and characters is described in so called encoding. Java supports universal UNICODE encodings as well as various ISO and platform specific encodings often tailored for specific country/language.
 
-Both encodings with fixed or dynamic size of code are supported. Each character in textual preview section is decoded from particular position therefore characters longer than single byte will overlap.
+Encodings can be either fixed where single numeric code is represented as single character. Some encodings like for example UTF-8 uses codes with different length of codes to represent characters. Each character in textual preview section is decoded from particular position, therefore characters longer than single byte will overlap.
 
 User can set list of encodings available for quick switching in encodings manager dialog.
 
@@ -230,27 +320,69 @@ It's possible to move/reorder encodings in the list and add another encoding.
 
 Encodings can be filtered by name and/or country code.
 
-Active encoding can be either selected by popup menu or cycled through by single click in status bar.
-
-# Tools
+Active encoding can be either selected by popup menu or cycled through by single click in the status bar.
 
 # Options Dialog
 
 ![Options Dialog](images/options_dialog.png)
 
+## Code Area
+
+Code area options allows setting various options related to code area.
+
+![Code Area Options](images/code_area_options.png)
+
+Maximum bytes per row allows setting how many codes / preview characters will be visible on the page. 
+
+In default mode (16) code area always shows 16 codes per row.
+
+Alternative mode is to use (0) in which code area will fit as many codes per page to fit visible area.
+
+Row position length parameters allows setting of behavior of row position codes. 
+
+In default mode (0, 0) row positions will have as many digits as needed for current size of the document.
+
 ## Layout
 
 Layout options specify positions of the printed data. Primary capability is to specify size and frequency of spacing between characters.
+
+![Layout Profiles Options](images/layout_profiles_options.png)
+
+![Add Layout Profile](images/add_layout_dialog.png)
 
 ## Decorations
 
 Decoration options allow specifying additional cosmetic entities, namely lines and shapes.
 
+![Theme Profiles Options](images/theme_profiles_options.png)
+
+![Add Theme Profile](images/add_theme_dialog.png)
+
 ## Colors
 
 It is possible to specify colors of text, background, decorations and make it specific for areas like selection or found matches.
 
+![Colors Profiles Options](images/colors_profiles_options.png)
+
+![Add Colors Profile](images/add_colors_dialog.png)
+
 # Help
+
+## Check for Updates
+
+It's possible to check if newer version of the stable version of the application is available.
+
+    Help / Check for Update
+
+Check is performed automatically at the start of the application unless disabled in options:
+
+    Options / Start : Check for available updates on application start
+
+![Check for Update Dialog](images/check_for_update_dialog.png)
+
+Press download button to be redirected to download page in the browser.
+
+Automatic update is currently not supported.
 
 ## About dialog
 
