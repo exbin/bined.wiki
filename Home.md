@@ -24,9 +24,9 @@ Example look of the application's GUI
 * Support for huge files
 * Delta mode - Only changes are stored in memory
 
-# How to use
+# How to Use
 
-BinEd is available in multiple variants including plugins to other applications.
+BinEd is available in multiple variants including plugins for other applications.
 
 This manual describes stand-alone editor application. For other variants please visit project's website:
 
@@ -70,7 +70,7 @@ For RPM-based systems command might be:
 
 For the general ZIP variant you'll need to extract content of the file into directory of your choice. This action is different on various operating systems - please search on the Internet for instructions on how to do this step on your operating system.
 
-## Executing the application
+## Executing the Application
 
 To start the application directly, there are multiple options. See the directory where your application is installed.
 
@@ -100,15 +100,75 @@ Application consists of (from top to bottom):
 * Main data area, optionally on right side with values / content analysis panel
 * Status bar showing currently selected encoding, cursor position and other states.
 
-# Editing file
+# Editing File
+
+To create new file use:
+
+Menu / File / New
+
+To edit file use:
+
+Menu / File / Open
+
+File is show as a code area as a sequence of codes and preview characters:
+
+# Code Area
+
+Row starts optionally by row position. Row position can be represented by numbers in octal, decimal or hexadecimal base independent on code base.
+
+Optionally there is header, which represents position offset for the particular code on the given row.
+
+# Status Bar
+
+Status bar is bottom section of the main window.
+
+![Status Bar](images/status_bar.png)
+
+It has following 5 sections - from left to right.
+
+## Currently used encoding
+
+Left click cycles throw set list of encodings.
+
+Popup menu provides ability to select specific encoding from the list or to manage it.
+
+## Document size
+
+Shows document size in specific code type and in brackets difference to size of the saved document.
+
+If there is selection active in the document then it shows size of the selection to size of the document.
+
+Tooltip shows document size in all three code types.
+
+Popup menu allows selecting code type or to copy the value.
+
+## Cursor position
+
+Shows current position of the cursor in the document as position in the document and position in the code.
+
+If there is selection active in the document then it shows start and end position of the selection.
+
+Tooltip shows cursor position in all three code types.
+
+Popup menu allows selecting code type or to copy the value.
+
+## Memory mode
+
+Shows currently used memory mode.
+
+Modes are:
+
+* Delta Memory Mode
+* RAM Memory Mode
+
+Tooltip shows full name of the memory mode.
+
+Popup menu allows switching memory mode. This will close the document and reopen it in selected mode.
+
+## Edit mode
 
 
-
-# View options
-
-## Choose font
-
-![Select Font Dialog](images/select_font_dialog.png)
+# View Options
 
 ## View modes
 
@@ -127,17 +187,34 @@ Application consists of (from top to bottom):
 
 In status bar cursor position can be shown using different base to code type.
 
-# Code Area
+## Hex characters case
 
-Row starts optionally by row position. Row position can be represented by numbers in octal, decimal or hexadecimal base independent on code base.
+In hex code type codes above 10 are shown as characters A to F. You can choose if this codes will be upper or lower case.
 
-Optionally there is header, which represents position offset for the particular code on the given row.
+## Show Unprintable Characters
 
-# Status Bar
+Some characters don't have visual representation in the preview section. For example characters like:
+
+* Space characters
+* Tabulator character
+* Carriage return / new line characters
+
+This provides option to print substitute characters with different color instead to better visualize this particular characters.
+
+## Code Colorization
 
 
+## Choose Font
 
-# Encoding
+You can change font used in code area.
+
+Menu / Tools / Set Font
+
+Options / Appearance / Text Font
+
+![Select Font Dialog](images/select_font_dialog.png)
+
+## Encoding
 
 Text preview section is showing data decoded to textual characters according to currently selected encoding. Java supports universal UNICODE encodings as well as various ISO and platform specific encodings often tailored for specific country/language.
 
@@ -145,15 +222,17 @@ Both encodings with fixed or dynamic size of code are supported. Each character 
 
 User can set list of encodings available for quick switching in encodings manager dialog.
 
-[manage_encodings_dialog]
+![Manage Encodings Dialog](images/manage_encodings_dialog.png)
 
 It's possible to move/reorder encodings in the list and add another encoding.
 
-![Add encodins dialog](images/add_encodings_dialog.png)
+![Add Encodins Dialog](images/add_encodings_dialog.png)
 
 Encodings can be filtered by name and/or country code.
 
-Active encoding can be either selected by popup menu or cycled through by single click.
+Active encoding can be either selected by popup menu or cycled through by single click in status bar.
+
+# Tools
 
 # Options Dialog
 
