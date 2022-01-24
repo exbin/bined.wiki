@@ -4,9 +4,9 @@ BinEd is free and open source hexadecimal stand-alone viewer/editor written in J
 
 **Manual is under construction!**
 
-See. https://github.com/exbin/bined/wiki for sources or to fix errors
+See. [https://github.com/exbin/bined/wiki](https://github.com/exbin/bined/wiki) for sources or to fix errors
 
-Example look of the application's GUI
+Example look of the application's GUI:
 
 ![Editor Screenshot](images/editor_screenshot.png)
 
@@ -29,21 +29,21 @@ BinEd is available in multiple variants including plugins for other applications
 
 This manual describes stand-alone editor application. For other variants please visit project's website:
 
-https://bined.exbin.org
+[https://bined.exbin.org](https://bined.exbin.org)
 
 ## Requirements
 
-Application can be executed on any platform supported by Java 8, including Microsoft Windows, Mac OS / Mac OSX, variants of Linux or BSD and application should have the same minimum requirements as Java. It might be also ok to use any newer version of the Java.
+Application can be executed on any platform supported by Java 8, including Microsoft Windows, macOS, variants of Linux or BSD and application should have the same minimum requirements as Java. It might be also ok to use any newer version of the Java.
 
 For instruction on how to install Java on your operating system please search on Internet or visit:
 
-https://java.com
+[https://java.com](https://java.com)
 
 ## Downloading
 
 Application is available on the project's website:
 
-https://bined.exbin.org/editor
+[https://bined.exbin.org/editor](https://bined.exbin.org/editor)
 
 To get the file scroll to Downloads section. Please use stable version if you prefer more stable and less problematic application.
 
@@ -85,17 +85,17 @@ For the general ZIP variant you'll need to extract content of the file into dire
 
 To start the application directly, there are multiple options. See the directory where your application is installed.
 
-You can start "bined.exe" on MS Windows systems or on systems with Windows emulation (for example via Wine) installed.
+You can start `bined.exe` on MS Windows systems or on systems with Windows emulation (for example via Wine) installed.
 
-"bined.sh" is a simple script which should work on Linux or Mac OSX systems. It might be necessary to assign execution bit on the file (for example via "chmod +x bined.sh" command).
+`bined.sh` is a simple script which should work on Linux or Mac OSX systems. It might be necessary to assign execution bit on the file (for example via `chmod +x bined.sh` command).
 
-On some systems it might be also possible to execute "bined.jar" depending on how and which variant of the Java is installed.
+On some systems it might be also possible to execute `bined.jar` depending on how and which variant of the Java is installed.
 
 Application can be also started via command line, but this might also depend on the operating system, Java version and whether are Java tool applications setup for direct execution.
 
     java -jar bined.jar
 
-Application also accepts few command line parameters, like for opening specific file on start. Try "--help" parameter to see available commands. 
+Application also accepts few command line parameters, like for opening specific file on start. Try `--help` parameter to see available commands. 
 
 # Main Window
 
@@ -122,6 +122,14 @@ File menu contains actions to handle basic work with files:
 
 * Opening, closing and saving files
 * List of recently used files
+* Save as action allows saving copy of the active document as a new file
+* ~~Print action~~ - see. [print document](#print-document)
+* Properties action shows properties dialog - see. tools section
+
+View menu allows adjusting various options related to displaying properties.
+
+* Toggle visibility of the sections of the main window
+* View options for code area - see. [view options](#view-options)
 
 ## Toolbar
 
@@ -175,6 +183,8 @@ If there is selection active in the document then it shows size of the selection
 
 Tooltip shows document size in all three code types.
 
+![Status Bar](images/document_size_tooltip.png)
+
 Popup menu allows selecting code type or to copy the value.
 
 ### Cursor Position
@@ -216,11 +226,11 @@ To create new file use:
 
     Menu / File / New
 
-To edit file use:
+To edit existing file use:
 
     Menu / File / Open
 
-File is show as code area as a sequence of codes and preview characters:
+File is show in code area as a sequence of codes and preview characters:
 
 You can edit numerical codes, or you can edit preview characters via keyboard or using available actions.
 
@@ -228,13 +238,14 @@ When done with editing operations, save file:
 
     Menu / File / Save
 
-## Undo support
+## Undo Support
 
-If changes you made to the file is not what you wanted to do, you can revert some number of last edit actions you performed.
+If changes you made to the file is not what you wanted to do, you can revert some number of last edit operations you performed.
 
-TODO
+* Undo action reverts one operation
+* Redo action performs again previously reverted operation
 
-# Tools
+# Tools and Actions
 
 ## Go to Position
 
@@ -286,7 +297,13 @@ Use this action to compare content of two files:
 
 ![Insert Data Dialog](images/compare_files_dialog.png)
 
+## Print Document
+
+~~Not available~~
+
 # View Options
+
+Some display options for code area are accessible via View menu.
 
 ## View modes
 
@@ -299,7 +316,7 @@ Use this action to compare content of two files:
 * Binary - shows data as numbers of the base 2. This mode is useful to show actual bits of the data. Values are in range 0 - 11111111
 * Decimal - Shows each data byte as decimal value in the range 0 - 255 in typical form which most people are used to
 * Octal - Each byte is represented as three values of the base 8, therefore in range 0 - 377. Each figure represents up to 3 bits
-* Hexadecimal - Most commonly used form for technical purposes as each byte is represented as two figures of base 16. Value 10 to 15 are shown as alphabet letters A to F which can be optionally of lower or upper case. Each figure represent 4 bits
+* Hexadecimal - Most commonly used form for technical purposes as each byte is represented as two figures of base 16. Value 10 to 15 are shown as alphabet letters A to F which can be optionally of lower or upper case. Each figure represent 4 bits of data
 
 ## Position Code Type
 
@@ -317,11 +334,11 @@ Some characters don't have visual representation in the preview section. For exa
 * Tabulator character
 * Carriage return / new line characters
 
-This provides option to print substitute characters with different color instead to better visualize this particular characters.
+This provides option to display substitute characters with different color instead to better visualize this particular characters.
 
 ## Code Colorization
 
-This option provides ability to print some codes with different colors.
+This option provides ability to display some codes with different colors.
 
 Currently, only single mode is available:
 
@@ -354,7 +371,7 @@ User can set list of encodings available for quick switching in encodings manage
 
 It's possible to move/reorder encodings in the list and add another encoding.
 
-![Add Encodins Dialog](images/add_encodings_dialog.png)
+![Add Encodings Dialog](images/add_encodings_dialog.png)
 
 Encodings can be filtered by name and/or country code.
 
@@ -380,13 +397,19 @@ Row position length parameters allows setting of behavior of row position codes.
 
 In default mode (0, 0) row positions will have as many digits as needed for current size of the document.
 
+## Status Bar
+
+Options for status bar allows to set same options as available in popup menu actions in status bar.
+
+![Code Area Options](images/status_bar_options.png)
+
 ## Layout
 
 Multiple layout profiles are supported. You can define your own or use one from templates.
 
 ![Layout Profiles Options](images/layout_profiles_options.png)
 
-Layout options specify positions of the printed data. Primary capability is to specify size and frequency of spacing between characters.
+Layout options specify positions of the displayed data. Primary capability is to specify size and frequency of spacing between characters.
 
 ![Add Layout Profile](images/add_layout_dialog.png)
 
@@ -439,8 +462,18 @@ You can show basic information about application with:
 
 ![About Dialog](images/about_dialog.png)
 
+# Participate on Development
+
+As the project is free and open source, you can participate on the development in many ways:
+
+* Modify this [manual / wiki page](https://github.com/exbin/bined/wiki)
+* Report [an issue](https://github.com/exbin/bined/issues/new?labels=bug) or [suggest a feature](https://github.com/exbin/bined/issues/new?labels=enhancement) on GitHub
+* Modify source codes of the editor and provide PR on GitHub
+
+See. [https://bined.exbin.org/?participate](https://bined.exbin.org/?participate) for more details.
+
 ## License
 
 Project uses Apache License 2.0, see:
 
-https://www.apache.org/licenses/LICENSE-2.0
+[https://www.apache.org/licenses/LICENSE-2.0](https://www.apache.org/licenses/LICENSE-2.0)
