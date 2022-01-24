@@ -95,7 +95,13 @@ Application can be also started via command line, but this might also depend on 
 
     java -jar bined.jar
 
-Application also accepts few command line parameters, like for opening specific file on start. Try `--help` parameter to see available commands. 
+Application also accepts few command line parameters, like for opening specific file on start.
+
+Usage: `bined <options> <file>`
+
+`--help` parameter to see available commands  
+`-multi_file` forces multi file / tab switching mode  
+`-single_file` forces single file mode
 
 # Main Window
 
@@ -126,7 +132,18 @@ File menu contains actions to handle basic work with files:
 * ~~Print action~~ - see. [print document](#print-document)
 * Properties action shows properties dialog - see. tools section
 
-View menu allows adjusting various options related to displaying properties.
+![Edit Menu](images/edit_menu.png)
+
+Edit menu contains actions related to document editing and navigation:
+
+* Undo / redo actions
+* Area selection and clipboard operations
+* Find and replace actions
+* Tools related to editing and navigation
+
+![View Menu](images/view_menu.png)
+
+View menu allows adjusting various options related to displaying properties:
 
 * Toggle visibility of the sections of the main window
 * View options for code area - see. [view options](#view-options)
@@ -437,6 +454,8 @@ If color is not specified, default color from current Look and Feel is used.
 # Help
 
 Help for the application is available on the project's website and current version is also included with the application.
+
+![Help Dialog](images/help_dialog.png)
 
 ## Check for Updates
 
