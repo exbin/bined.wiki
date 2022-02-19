@@ -1,14 +1,41 @@
 # User Manual for BinEd Editor
+@EDITOR
 
 BinEd is free and open source hexadecimal stand-alone viewer/editor written in Java.
 
+@NETBEANS-PLUGIN
+
+Binary/hexadecimal editor plugin for [NetBeans IDE and NetBeans Platform</a> written in Java](https://netbeans.apache.org/).
+
+@INTELLIJ-PLUGIN
+
+Binary/hexadecimal editor plugin for [IntelliJ Idea IDE](https://www.jetbrains.com/idea/) and other IDEs based on IntelliJ Platform from [JetBrains](https://www.jetbrains.com/) written in Java.
+
+@ECLIPSE-PLUGIN
+
+Binary/hexadecimal editor plugin for [Eclipse IDE](https://www.eclipse.org/) written in Java.
+
+@ALL
 **Manual is under construction!**
 
 See. [https://github.com/exbin/bined/wiki](https://github.com/exbin/bined/wiki) for sources or to fix errors
 
 Example look of the application's GUI:
+@EDITOR
 
 ![Editor Screenshot](images/editor_screenshot.png)
+
+@NETBEANS-PLUGIN
+
+![Plugin Screenshot](images/netbeans_plugin_screenshot.png)
+
+@INTELLIJ-PLUGIN
+
+![Plugin Screenshot](images/intellij_plugin_screenshot.png)
+
+@ECLIPSE-PLUGIN
+
+![Plugin Screenshot](images/eclipse_plugin_screenshot.png)
 
 # Features
 
@@ -26,6 +53,8 @@ Example look of the application's GUI:
 # How to Use
 
 BinEd is available in multiple variants including plugins for other applications.
+
+@EDITOR
 
 This manual describes stand-alone editor application. For other variants please visit project's website:
 
@@ -57,15 +86,15 @@ For other operating systems please use general ZIP variant / file. It can be als
 
 Installation package for Windows is typical wizard dialog (created with Nullsoft NSIS tool).
 
-![Main Window](images/bined_windows_installer.png)
+![Installer - Step 1](images/bined_windows_installer.png)
 
 It will also create shortcuts in start menu in ExBin Project folder.
 
-![Main Window](images/bined_windows_installer-2.png)
+![Installer - Step 2](images/bined_windows_installer-2.png)
 
 Specify in which directory you want to install the application or use default.
 
-![Main Window](images/bined_windows_installer-3.png)
+![Installer - Step 3](images/bined_windows_installer-3.png)
 
 Installation on Linux depends on the variant of the system. Some systems allow to perform the installation with simple execution of the downloaded file.
 
@@ -457,7 +486,7 @@ Help for the application is available on the project's website and current versi
 
 ![Help Dialog](images/help_dialog.png)
 
-## Check for Updates
+## Check for Update
 
 It's possible to check if newer version of the stable version of the application is available.
 
@@ -473,7 +502,7 @@ Press download button to be redirected to download page in the browser.
 
 Automatic update is currently not supported.
 
-## About dialog
+## About Dialog
 
 You can show basic information about application with:
 
