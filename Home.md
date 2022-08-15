@@ -1,4 +1,5 @@
 # User Manual for BinEd Editor
+
 @EDITOR
 
 BinEd is free and open source hexadecimal stand-alone viewer/editor written in Java.
@@ -16,11 +17,13 @@ Binary/hexadecimal editor plugin for [IntelliJ Idea IDE](https://www.jetbrains.c
 Binary/hexadecimal editor plugin for [Eclipse IDE](https://www.eclipse.org/) written in Java.
 
 @ALL
+
 **Manual is under construction!**
 
 See. [https://github.com/exbin/bined/wiki](https://github.com/exbin/bined/wiki) for sources or to fix errors
 
 Example look of the application's GUI:
+
 @EDITOR
 
 ![Editor Screenshot](images/editor_screenshot.png)
@@ -62,19 +65,45 @@ This manual describes stand-alone editor application. For other variants please 
 
 ## Requirements
 
+@EDITOR
+
 Application can be executed on any platform supported by Java 8, including Microsoft Windows, macOS, variants of Linux or BSD and application should have the same minimum requirements as Java. It might be also ok to use any newer version of the Java.
 
 For instruction on how to install Java on your operating system please search on Internet or visit:
 
 [https://java.com](https://java.com)
 
+@NETBEANS-PLUGIN
+
+Plugin requires IntelliJ Platform application, latest version requires platform version 2021.1.1 or higher and Java 8.
+
+Main aim is to support [https://netbeans.apache.org/](NetBeans IDE), but other applications using this platform should be also supported.
+
+@INTELLIJ-PLUGIN
+
+Plugin requires Jetbrains IntelliJ Platform application, latest version requires platform version 11 or higher and Java 8.
+
+Main aim is to support [https://www.jetbrains.com/opensource/idea/](IntelliJ Platform) IDEs, but other applications using this platform should be also supported.
+
+@ECLIPSE-PLUGIN
+
+Plugin is implemented for wide range of Eclipse platform versions.
+
+Main aim is to support [https://eclipse.org/](Eclipse Platform) IDE, but other applications using this platform should be also supported.
+
+Limitations:
+
+* Using Swing GUI wrapping in SWT dialogs - it doesn't fit native look and feel and have various rendering issues depending on system / java version
+
 ## Downloading
+
+@EDITOR
 
 Application is available on the project's website:
 
 [https://bined.exbin.org/editor](https://bined.exbin.org/editor)
 
-To get the file scroll to Downloads section. Please use stable version if you prefer more stable and less problematic application.
+To get the file scroll down to the Downloads section. Please use stable version if you prefer more stable and less problematic application.
 
 For Windows there is currently only installer for x86 32-bit architecture available - after installation it can be used with either 32-bit or 64-bit Java.
 
@@ -82,7 +111,27 @@ For some Linux variants there are Debian and RPM packages available.
 
 For other operating systems please use general ZIP variant / file. It can be also used for Linux or Windows if preferred.
 
+@NETBEANS-PLUGIN
+
+Plugin is available for download on the project's website:
+
+[https://bined.exbin.org/netbeans-plugin](https://bined.exbin.org/netbeans-plugin)
+
+@INTELLIJ-PLUGIN
+
+Plugin is available for download on the project's website:
+
+[https://bined.exbin.org/intellij-plugin](https://bined.exbin.org/intellij-plugin)
+
+@ECLIPSE-PLUGIN
+
+Plugin is available for download on the project's website:
+
+[https://bined.exbin.org/eclipse-plugin](https://bined.exbin.org/eclipse-plugin)
+
 ## Installation
+
+@EDITOR
 
 Installation package for Windows is typical wizard dialog (created with Nullsoft NSIS tool).
 
@@ -109,6 +158,24 @@ For RPM-based systems command might be:
     sudo rpm -i bined-*.rpm
 
 For the general ZIP variant you'll need to extract content of the file into directory of your choice. This action is different on various operating systems - please search on the Internet for instructions on how to do this step on your operating system.
+
+@NETBEANS-PLUGIN
+
+Plugin is available in NetBeans Plugin Portal:
+
+[https://plugins.netbeans.apache.org/catalogue/?id=59](https://plugins.netbeans.apache.org/catalogue/?id=59)
+
+@INTELLIJ-PLUGIN
+
+Plugin is available in JetBrains Marketplace:
+
+[https://plugins.jetbrains.com/plugin/9339](https://plugins.jetbrains.com/plugin/9339)
+
+@ECLIPSE-PLUGIN
+
+Plugin is available in Eclipse Marketplace:
+
+[https://marketplace.eclipse.org/content/bined-binaryhexadecimal-editor](https://marketplace.eclipse.org/content/bined-binaryhexadecimal-editor)
 
 ## Executing the Application
 
@@ -327,7 +394,15 @@ Options button opens dialog with additional options:
 
 Use this action to insert data to current position:
 
+@EDITOR
+
     Menu / Edit / Insert Data
+
+@!EDITOR
+
+    Context Menu / Insert Data
+
+@ALL
 
 Data will be inserted or will replace previous data depending on the current edit mode.
 
@@ -339,7 +414,15 @@ Length can be specified in octal, decimal or hexadecimal base.
 
 Use this action to compare content of two files:
 
+@EDITOR
+
     Menu / Tools / Compare Files
+    
+@!EDITOR
+
+    Context Menu / Compare Files
+    
+@ALL
 
 ![Insert Data Dialog](images/compare_files_dialog.png)
 
@@ -395,7 +478,11 @@ Currently, only single mode is available:
 
 You can change font used in code area.
 
-    Menu / Tools / Set Font
+@EDITOR
+
+	Menu / Tools / Set Font
+
+@ALL
 
     Options / Appearance / Text Font
 
@@ -482,11 +569,19 @@ If color is not specified, default color from current Look and Feel is used.
 
 # Help
 
+@EDITOR
+
 Help for the application is available on the project's website and current version is also included with the application.
 
 ![Help Dialog](images/help_dialog.png)
 
+@!EDITOR
+
+This online manual is available when clicking on Online Help in context menu or in toolbar.
+
 ## Check for Update
+
+@EDITOR
 
 It's possible to check if newer version of the stable version of the application is available.
 
@@ -506,13 +601,21 @@ Automatic update is currently not supported.
 
 You can show basic information about application with:
 
+@EDITOR
+
     Menu / Help / About
+
+@!EDITOR
+
+    Context Menu / About
+
+@ALL
 
 ![About Dialog](images/about_dialog.png)
 
-# Participate on Development
+# Participate in the Development
 
-As the project is free and open source, you can participate on the development in many ways:
+As the project is free and open source, you can participate in the development in many ways:
 
 * Modify this [manual / wiki page](https://github.com/exbin/bined/wiki)
 * Report [an issue](https://github.com/exbin/bined/issues/new?labels=bug) or [suggest a feature](https://github.com/exbin/bined/issues/new?labels=enhancement) on GitHub
