@@ -63,6 +63,24 @@ This manual describes stand-alone editor application. For other variants please 
 
 [https://bined.exbin.org](https://bined.exbin.org)
 
+@NETBEANS-PLUGIN
+
+* Use "Open as Binary" action in main "File" menu or in project files context menu.
+* Use "View as Binary" action in context menu in variables/debug window.
+
+@INTELLIJ-PLUGIN
+
+* Use "Open as Binary" action in main "File" menu or in project files context menu
+* Use "View as Binary" action in context menu in variables/debug window
+* Associate file extension with Binary File file type in Options/Editor/File Types
+
+@ECLIPSE-PLUGIN
+
+* Use "Open With/BinEd Binary/Hexadecimal Editor" action in project explorer context menu
+* Use "View as Binary" in Variables window
+
+@ALL
+
 ## Requirements
 
 @EDITOR
@@ -75,31 +93,31 @@ For instruction on how to install Java on your operating system please search on
 
 @NETBEANS-PLUGIN
 
-Plugin requires IntelliJ Platform application, latest version requires platform version 2021.1.1 or higher and Java 8.
+Plugin requires NetBeans Platform application, latest version requires platform version 11 or higher and Java 8.
 
-Main aim is to support [https://netbeans.apache.org/](NetBeans IDE), but other applications using this platform should be also supported.
+Main aim is to support [NetBeans IDE](https://netbeans.apache.org/), but other applications using this platform should be also supported.
 
 @INTELLIJ-PLUGIN
 
-Plugin requires Jetbrains IntelliJ Platform application, latest version requires platform version 11 or higher and Java 8.
+Plugin requires Jetbrains IntelliJ Platform application, latest version requires platform version 2021.1.1 or higher and Java 8.
 
-Main aim is to support [https://www.jetbrains.com/opensource/idea/](IntelliJ Platform) IDEs, but other applications using this platform should be also supported.
+Main aim is to support [IntelliJ Platform](https://www.jetbrains.com/opensource/idea/) IDEs, but other applications using this platform should be also supported.
 
 @ECLIPSE-PLUGIN
 
-Plugin is implemented for wide range of Eclipse platform versions.
+Plugin is implemented for wide range of Eclipse platform versions since around Eclipse Oxygen and Java 8.
 
-Main aim is to support [https://eclipse.org/](Eclipse Platform) IDE, but other applications using this platform should be also supported.
+Main aim is to support [Eclipse Platform](https://eclipse.org/) IDE, but other applications using this platform should be also supported.
 
 Limitations:
 
 * Using Swing GUI wrapping in SWT dialogs - it doesn't fit native look and feel and have various rendering issues depending on system / java version
 
-## Downloading
+## Installation
 
 @EDITOR
 
-Application is available on the project's website:
+Application is available for download on the project's website:
 
 [https://bined.exbin.org/editor](https://bined.exbin.org/editor)
 
@@ -110,28 +128,6 @@ For Windows there is currently only installer for x86 32-bit architecture availa
 For some Linux variants there are Debian and RPM packages available.
 
 For other operating systems please use general ZIP variant / file. It can be also used for Linux or Windows if preferred.
-
-@NETBEANS-PLUGIN
-
-Plugin is available for download on the project's website:
-
-[https://bined.exbin.org/netbeans-plugin](https://bined.exbin.org/netbeans-plugin)
-
-@INTELLIJ-PLUGIN
-
-Plugin is available for download on the project's website:
-
-[https://bined.exbin.org/intellij-plugin](https://bined.exbin.org/intellij-plugin)
-
-@ECLIPSE-PLUGIN
-
-Plugin is available for download on the project's website:
-
-[https://bined.exbin.org/eclipse-plugin](https://bined.exbin.org/eclipse-plugin)
-
-## Installation
-
-@EDITOR
 
 Installation package for Windows is typical wizard dialog (created with Nullsoft NSIS tool).
 
@@ -161,23 +157,54 @@ For the general ZIP variant you'll need to extract content of the file into dire
 
 @NETBEANS-PLUGIN
 
+Choose one of the following options:
+
+* In Tools/Plugins in Available Plugins tab search for "bined"
+* In Downloaded tab "Add Plugins" if you want to install downloaded .nbm file
+
 Plugin is available in NetBeans Plugin Portal:
 
 [https://plugins.netbeans.apache.org/catalogue/?id=59](https://plugins.netbeans.apache.org/catalogue/?id=59)
 
+Plugin is available for download on the project's website:
+
+[https://bined.exbin.org/netbeans-plugin](https://bined.exbin.org/netbeans-plugin)
+
 @INTELLIJ-PLUGIN
+
+Choose one of the following options:
+
+* In File/Settings/Plugins search for "bined" in Marketplace tab
+* Use "Install plugin from disk" from additional actions menu to install downloaded .zip file
+* Unzip downloaded file into plugins directory to make it part of the IDE installation
 
 Plugin is available in JetBrains Marketplace:
 
 [https://plugins.jetbrains.com/plugin/9339](https://plugins.jetbrains.com/plugin/9339)
 
+Plugin is available for download on the project's website:
+
+[https://bined.exbin.org/intellij-plugin](https://bined.exbin.org/intellij-plugin)
+
 @ECLIPSE-PLUGIN
+
+Choose one of the following options:
+
+* In Help/Eclipse Marketplace search for "bined" and press install button
+* In Help/Install new software add plugin update site "https://bined.exbin.org/eclipse-plugin/update" and install content
+* Copy downloaded jar file to eclipse/dropins directory
 
 Plugin is available in Eclipse Marketplace:
 
 [https://marketplace.eclipse.org/content/bined-binaryhexadecimal-editor](https://marketplace.eclipse.org/content/bined-binaryhexadecimal-editor)
 
+Plugin is available for download on the project's website:
+
+[https://bined.exbin.org/eclipse-plugin](https://bined.exbin.org/eclipse-plugin)
+
 ## Executing the Application
+
+@EDITOR
 
 To start the application directly, there are multiple options. See the directory where your application is installed.
 
@@ -201,6 +228,8 @@ Usage: `bined <options> <file>`
 
 # Main Window
 
+@EDITOR
+
 BinEd is desktop application with typical layout.
 
 ![Main Window](images/main_window.png)
@@ -214,7 +243,19 @@ Application consists of (from top to bottom):
 * Main data area, optionally with content parsing panel on right side
 * Optionally status bar showing currently selected encoding, cursor position and other states
 
+@!EDITOR
+
+![Main Window](images/main_window_netbeans.png)
+
+Application consists of (from top to bottom):
+
+* Toolbar strip with quick action buttons
+* Main data area, optionally with content parsing panel on right side
+* Optionally status bar showing currently selected encoding, cursor position and other states
+
 ## Menu
+
+@EDITOR
 
 Main menu provides main access to available actions.
 
@@ -250,6 +291,9 @@ Toolbar provides access to some of typically used actions.
 
 * You can toggle code type between binary, octal, decimal and hexadecimal
 * You can toggle visibility of unprintable characters
+@!EDITOR
+* Action to open options dialog
+* Action to open online manual
 
 ## Code Area
 
@@ -263,9 +307,15 @@ Popup menu is available with actions which depends on which section of the code 
 
 ## Parsing Panel
 
-Content parsing panel provides analysis of the data at the cursor position. Parsing panel can be shown/hidden with:
+Content parsing panel provides analysis of the data at the cursor position.
+
+@EDITOR
+
+Parsing panel can be shown/hidden with:
 
     Menu / View / Show Parsing Panel
+
+@ALL
 
 Currently, only simple list of values is available. Values are updated when cursor in code area is moved.
 
@@ -318,6 +368,9 @@ Modes are:
 
 * Delta Memory Mode
 * RAM Memory Mode
+@!EDITOR
+* Native File Mode
+@ALL
 
 Tooltip shows full name of the memory mode.
 
@@ -335,6 +388,8 @@ It's possible to switch between insert and overwrite with single click on the st
 
 # Editing File
 
+@EDITOR
+
 To create new file use:
 
     Menu / File / New
@@ -343,13 +398,30 @@ To edit existing file use:
 
     Menu / File / Open
 
-File is show in code area as a sequence of codes and preview characters:
+@ALL
+
+File is show in code area as a sequence of codes and preview characters.
 
 You can edit numerical codes, or you can edit preview characters via keyboard or using available actions.
+
+You can select specific range of data with using mouse while holding left button or holding SHIFT button while moving in code area.
+
+@EDITOR
 
 When done with editing operations, save file:
 
     Menu / File / Save
+
+## Edit Mode
+
+Two modes are supported:
+
+* Insert mode
+* Overwrite mode
+
+In insert mode entering new codes or charaters inserts space at the current cursor position to insert new data. Inserting data from clipboard inserts this data at the current position (making additional space).
+
+In overwrite mode data are replaced at the current cursor position. Inserting data from clipboards replaces data at the current position and only extends file if not enough space is available.
 
 ## Undo Support
 
@@ -364,9 +436,30 @@ If changes you made to the file is not what you wanted to do, you can revert som
 
 Use this action to move cursor to specific position:
 
+@EDITOR
     Menu / Edit / Go To
+@!EDITOR
+    Context Menu / Go To
+
+@ALL
 
 ![Go To Dialog](images/go_to_dialog.png)
+
+You can specify position relative to current position, start or end of the document.
+Position can be specified in octal, decimal or hexadecimal base.
+
+## Edit Selection
+
+Use this action to specify exact selection range:
+
+@EDITOR
+    Menu / Edit / Edit Selection
+@!EDITOR
+    Context Menu / Edit Selection
+
+@ALL
+
+![Edit Selection Dialog](images/edit_selection_dialog.png)
 
 You can specify position relative to current position, start or end of the document.
 Position can be specified in octal, decimal or hexadecimal base.
@@ -375,8 +468,14 @@ Position can be specified in octal, decimal or hexadecimal base.
 
 Use this action to find specific text or sequence of codes:
 
+@EDITOR
     Menu / Edit / Find
     Menu / Edit / Replace
+@!EDITOR
+    Context Menu / Find
+    Context Menu / Replace
+
+@ALL
 
 This will open quick search bar:
 
@@ -417,11 +516,11 @@ Use this action to compare content of two files:
 @EDITOR
 
     Menu / Tools / Compare Files
-    
+
 @!EDITOR
 
     Context Menu / Compare Files
-    
+
 @ALL
 
 ![Insert Data Dialog](images/compare_files_dialog.png)
@@ -429,6 +528,57 @@ Use this action to compare content of two files:
 ## Print Document
 
 ~~Not available~~
+
+# Debug View
+
+@NETBEANS-PLUGIN
+
+Use "View as Binary" action in context menu in variables/debug window.
+
+![Plugin Screenshot](images/netbeans_debug_view.png)
+
+Supported types are simple values and arrays of: boolean, byte, short, int, long, float, double, char
+
+@INTELLIJ-PLUGIN
+
+Use "View as Binary" action in context popup menu in variables view in debug window or inspect view.
+
+![Plugin Screenshot](images/intellij_debug_view.png)
+
+As the IntelliJ platform uses different handling depending on runtime environment, there are separate handlers for different values available switchable in dropdown on the top of the debug view window.
+
+JavaValue (Java)
+
+* Simple values and arrays of: boolean, byte, short, int, long, float, double, char
+
+PyDebugValue (Python)
+
+* bytearray
+* bytes
+
+PhpNavigatableValue (PHP)
+
+* array of byte range values only
+
+Cidr (C/C++)
+
+~~Not supported~~
+
+DotNetNamedValue (.NET)
+
+~~Not supported~~
+
+DlvXValue (GO)
+
+~~Not supported~~
+
+@ECLIPSE-PLUGIN
+
+Use "View as Binary" in Variables window.
+
+![Plugin Screenshot](images/eclipse_debug_view.png)
+
+Supported types are simple values and arrays of: boolean, byte, short, int, long, float, double, char
 
 # View Options
 
