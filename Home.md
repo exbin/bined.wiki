@@ -18,10 +18,6 @@ Binary/hexadecimal editor plugin for [Eclipse IDE](https://www.eclipse.org/) wri
 
 @ALL
 
-**Manual is under construction!**
-
-See. [https://github.com/exbin/bined/wiki](https://github.com/exbin/bined/wiki) for sources or to fix errors
-
 Example look of the application's GUI:
 
 @EDITOR
@@ -547,14 +543,19 @@ Use "View as Binary" action in context popup menu in variables view in debug win
 
 As the IntelliJ platform uses different handling depending on runtime environment, there are separate handlers for different values available switchable in dropdown on the top of the debug view window.
 
+* RAW value method - Should support string types for all programming languages
+* Direct access - When methods for the particular language are available
+* toString - Public toString methods provides access to value in some cases - could be limited or restricted
+* GUI extractor - Extracts data from GUI tree invoking method to load more nodes to tree in the debugger panel - slow and can only load data in linear fashion
+
 JavaValue (Java)
 
-* Simple values and arrays of: boolean, byte, short, int, long, float, double, char
+* simple values: boolean, byte, short, int, long, float, double, char
+* arrays of: boolean, byte, short, int, long, float, double, char
 
 PyDebugValue (Python)
 
-* bytearray
-* bytes
+* bytearray, bytes (String extraction)
 
 PhpNavigatableValue (PHP)
 
@@ -562,15 +563,19 @@ PhpNavigatableValue (PHP)
 
 Cidr (C/C++)
 
-~~Not supported~~
+* array of char, short, int, long (GUI extractor)
 
 DotNetNamedValue (.NET)
 
-~~Not supported~~
+* array of bool, byte, short, int, long (GUI extractor)
 
 DlvXValue (GO)
 
-~~Not supported~~
+* array of bool, (u)int, (u)int(8,16,32,64) (GUI extractor)
+
+VariableView (Javascript)
+
+* (u)int(8,16,32,64)array (GUI extractor)
 
 @ECLIPSE-PLUGIN
 
