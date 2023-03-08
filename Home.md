@@ -16,6 +16,10 @@ Binary/hexadecimal editor plugin for [IntelliJ Idea IDE](https://www.jetbrains.c
 
 Binary/hexadecimal editor plugin for [Eclipse IDE](https://www.eclipse.org/) written in Java.
 
+@AUTOPSY-PLUGIN
+
+Binary/hexadecimal plugin for [Autopsy digital forensics platform](https://sleuthkit.org/autopsy/) written in Java.
+
 @ALL
 
 Example look of the application's GUI:
@@ -35,6 +39,10 @@ Example look of the application's GUI:
 @ECLIPSE-PLUGIN
 
 ![Plugin Screenshot](images/eclipse_plugin_screenshot.png)
+
+@AUTOPSY-PLUGIN
+
+![Plugin Screenshot](images/autopsy_plugin_screenshot.png)
 
 # Features
 
@@ -75,6 +83,11 @@ This manual describes stand-alone editor application. For other variants please 
 * Use "Open With/BinEd Binary/Hexadecimal Editor" action in project explorer context menu
 * Use "View as Binary" in Variables window
 
+@AUTOPSY-PLUGIN
+
+* New "BinEd" tab is available in Data Content Viewers section.
+* Use "Open as Binary" action in main "Tools" menu.
+
 @ALL
 
 ## Requirements
@@ -108,6 +121,10 @@ Main aim is to support [Eclipse Platform](https://eclipse.org/) IDE, but other a
 Limitations:
 
 * Using Swing GUI wrapping in SWT dialogs - it doesn't fit native look and feel and have various rendering issues depending on system / java version
+
+@AUTOPSY-PLUGIN
+
+Plugin tested for Autopsy 4.20.0 Platform.
 
 ## Installation
 
@@ -197,6 +214,10 @@ Plugin is available in Eclipse Marketplace:
 Plugin is available for download on the project's website:
 
 [https://bined.exbin.org/eclipse-plugin](https://bined.exbin.org/eclipse-plugin)
+
+@AUTOPSY-PLUGIN
+
+In Tools/Plugins in Downloaded tab "Add Plugins" if you want to install downloaded .nbm file.
 
 ## Executing the Application
 
