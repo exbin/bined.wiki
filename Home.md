@@ -22,6 +22,20 @@ Binary/hexadecimal plugin for [Autopsy digital forensics platform](https://sleut
 
 @ALL
 
+# Features
+
+* Data as hexadecimal codes and text preview
+* Insert and overwrite edit modes
+* Support for selection and clipboard actions
+* Support for showing unprintable/whitespace characters
+* Support for undo/redo
+* Support for charset/encoding selection
+* Codes can be also binary, octal or decimal
+* Searching for text / hexadecimal code with matching highlighting
+* Support for huge files - only changes are stored in memory
+
+# Application
+
 Example look of the application's GUI:
 
 @EDITOR
@@ -44,57 +58,17 @@ Example look of the application's GUI:
 
 ![Plugin Screenshot](images/autopsy_plugin_screenshot.png)
 
-# Features
+@ALL
 
-* Data as hexadecimal codes and text preview
-* Insert and overwrite edit modes
-* Support for selection and clipboard actions
-* Support for showing unprintable/whitespace characters
-* Support for undo/redo
-* Support for charset/encoding selection
-* Codes can be also binary, octal or decimal
-* Searching for text / hexadecimal code with matching highlighting
-* Support for huge files
-* Delta mode - Only changes are stored in memory
-
-# How to Use
-
-BinEd is available in multiple variants including plugins for other applications.
-
-@EDITOR
-
-This manual describes stand-alone editor application. For other variants please visit project's website:
+For other variants please visit project's website:
 
 [https://bined.exbin.org](https://bined.exbin.org)
-
-@NETBEANS-PLUGIN
-
-* Use "Open as Binary" action in main "File" menu or in project files context menu.
-* Use "View as Binary" action in context menu in variables/debug window.
-
-@INTELLIJ-PLUGIN
-
-* Use "Open as Binary" action in main "File" menu or in project files context menu
-* Use "View as Binary" action in context menu in variables/debug window
-* Associate file extension with Binary File file type in Options/Editor/File Types
-
-@ECLIPSE-PLUGIN
-
-* Use "Open With/BinEd Binary/Hexadecimal Editor" action in project explorer context menu
-* Use "View as Binary" in Variables window
-
-@AUTOPSY-PLUGIN
-
-* New "BinEd" tab is available in Data Content Viewers section.
-* Use "Open as Binary" action in main "Tools" menu.
-
-@ALL
 
 ## Requirements
 
 @EDITOR
 
-Application can be executed on any platform supported by Java 8, including Microsoft Windows, macOS, variants of Linux or BSD and application should have the same minimum requirements as Java. It might be also ok to use any newer version of the Java.
+Application can be executed on any platform supported by Java 8, including Microsoft Windows, macOS, variants of Linux or BSD and application should have the same minimum requirements as Java. It should be also ok to use any newer version of the Java. DMG installer for Mac OS requires Java 11. 
 
 For instruction on how to install Java on your operating system please search on Internet or visit:
 
@@ -104,19 +78,19 @@ For instruction on how to install Java on your operating system please search on
 
 Plugin requires NetBeans Platform application, latest version requires platform version 11 or higher and Java 8.
 
-Main aim is to support [NetBeans IDE](https://netbeans.apache.org/), but other applications using this platform should be also supported.
+Main aim is to support [NetBeans IDE](https://netbeans.apache.org/), but there is also variant for other applications using this NetBeans platform.
 
 @INTELLIJ-PLUGIN
 
-Plugin requires Jetbrains IntelliJ Platform application, latest version requires platform version 2021.1.1 or higher and Java 8.
+Plugin requires Jetbrains IntelliJ Platform application, latest version requires platform version 2022.2.1 or higher and Java 11.
 
-Main aim is to support [IntelliJ Platform](https://www.jetbrains.com/opensource/idea/) IDEs, but other applications using this platform should be also supported.
+Main aim is to support [IntelliJ Platform](https://www.jetbrains.com/opensource/idea/) IDEs, but other applications/IDEs using this platform should be also supported.
 
 @ECLIPSE-PLUGIN
 
-Plugin is implemented for wide range of Eclipse platform versions since around Eclipse Oxygen and Java 8.
+Plugin is implemented for wide range of Eclipse platform versions since around Eclipse Oxygen and requires Java 8.
 
-Main aim is to support [Eclipse Platform](https://eclipse.org/) IDE, but other applications using this platform should be also supported.
+Main aim is to support [Eclipse Platform](https://eclipse.org/) IDE, but other applications using this platform could be also supported.
 
 Limitations:
 
@@ -124,7 +98,9 @@ Limitations:
 
 @AUTOPSY-PLUGIN
 
-Plugin tested for Autopsy 4.20.0 Platform.
+Plugin requires SleuthKit Autopsy Platform to run.
+
+Current stable version was tested with Autopsy 4.20.0.
 
 ## Installation
 
@@ -134,13 +110,15 @@ Application is available for download on the project's website:
 
 [https://bined.exbin.org/editor](https://bined.exbin.org/editor)
 
-To get the file scroll down to the Downloads section. Please use stable version if you prefer more stable and less problematic application.
+To get the file scroll down to the Downloads section. Please use stable version if want to have less problematic experience, as development version can contain unfinished/untested functionality.
 
 For Windows there is currently only installer for x86 32-bit architecture available - after installation it can be used with either 32-bit or 64-bit Java.
 
+For Mac OS there is installation file (dmg image) available.
+
 For some Linux variants there are Debian and RPM packages available.
 
-For other operating systems please use general ZIP variant / file. It can be also used for Linux or Windows if preferred.
+Alternativelly, or for other operating systems, please use general ZIP variant / file.
 
 Installation package for Windows is typical wizard dialog (created with Nullsoft NSIS tool).
 
@@ -153,6 +131,22 @@ It will also create shortcuts in start menu in ExBin Project folder.
 Specify in which directory you want to install the application or use default.
 
 ![Installer - Step 3](images/bined_windows_installer-3.png)
+
+Installation on Mac OS requires preexisting Java installation.
+
+Download and open DMG file.
+
+![Installation - Step 1](images/bined_macos_install.png)
+
+Agree to application license.
+
+![Installation - Step 2](images/bined_macos_install-2.png)
+
+Drag&Drop BinEd to Applications to perform installation.
+
+![Installation - Step 3](images/bined_macos_install-3.png)
+
+You might need to enable application execution, see: [MacHelp](https://support.apple.com/lv-lv/guide/mac-help/mh40616/mac)
 
 Installation on Linux depends on the variant of the system. Some systems allow to perform the installation with simple execution of the downloaded file.
 
@@ -219,13 +213,17 @@ Plugin is available for download on the project's website:
 
 In Tools/Plugins in Downloaded tab "Add Plugins" if you want to install downloaded .nbm file.
 
-## Executing the Application
+## How to Use
 
 @EDITOR
 
-To start the application directly, there are multiple options. See the directory where your application is installed.
+To start the application directly, there are multiple options.
 
-You can start `bined.exe` on MS Windows systems or on systems with Windows emulation (for example via Wine) installed.
+If you installed version for Windows via installer, you can start the application via Start menu in applications list.
+
+Go to the directory where your application is installed.
+
+You can start `bined.exe` on MS Windows systems or on systems with Windows emulation installed - for example using [Wine](https://www.winehq.org/).
 
 `bined.sh` is a simple script which should work on Linux or Mac OSX systems. It might be necessary to assign execution bit on the file (for example via `chmod +x bined.sh` command).
 
@@ -242,6 +240,39 @@ Usage: `bined <options> <file>`
 `--help` parameter to see available commands  
 `-multi_file` forces multi file / tab switching mode  
 `-single_file` forces single file mode
+
+@NETBEANS-PLUGIN
+
+In NetBeans IDE:
+
+* Use "Open as Binary" action in main "File" menu or in project files context menu.
+* Use "View as Binary" action in context menu in variables/debug window.
+
+@INTELLIJ-PLUGIN
+
+In IntelliJ-based IDE:
+
+* Use "Open as Binary" action in toolbar of "File/Open" dialog or "Open In/Binary Editor" in project files context menu
+* Use "View as Binary" action in context menu in variables/debug window
+* Associate file extension with Binary File file type in Options/Editor/File Types
+* Use "Byte-to-byte compare" in Compare files dialog
+* Use "Edit as Binary" in column context menu in DB view
+
+@ECLIPSE-PLUGIN
+
+In Eclipse IDE:
+
+* Use "Open With/BinEd Binary/Hexadecimal Editor" action in project explorer context menu
+* Use "View as Binary" in Variables window
+
+@AUTOPSY-PLUGIN
+
+In Autopsy:
+
+* New "BinEd" tab is available in Data Content Viewers section.
+* Use "Open as Binary" action in main "Tools" menu.
+
+@ALL
 
 # Main Window
 
