@@ -68,7 +68,7 @@ For other variants please visit project's website:
 
 @EDITOR
 
-Application can be executed on any platform supported by Java 8, including Microsoft Windows, macOS, variants of Linux or BSD and application should have the same minimum requirements as Java. It should be also ok to use any newer version of the Java. DMG installer for Mac OS requires Java 11. 
+Application can be executed on any platform supported by Java 8, including Microsoft Windows, macOS, variants of Linux or BSD and application should have the same minimum requirements as Java. It should be also ok to use any newer version of the Java. DMG installer for macOS requires Java 11. 
 
 For instruction on how to install Java on your operating system please search on Internet or visit:
 
@@ -95,6 +95,7 @@ Main aim is to support [Eclipse Platform](https://eclipse.org/) IDE, but other a
 Limitations:
 
 * Using Swing GUI wrapping in SWT dialogs - it doesn't fit native look and feel and have various rendering issues depending on system / java version
+* Poor integration
 
 @AUTOPSY-PLUGIN
 
@@ -110,15 +111,19 @@ Application is available for download on the project's website:
 
 [https://bined.exbin.org/editor](https://bined.exbin.org/editor)
 
-To get the file scroll down to the Downloads section. Please use stable version if want to have less problematic experience, as development version can contain unfinished/untested functionality.
+To get the file scroll down to the Downloads section. Please use stable version if you want to have less problematic experience, as development version can contain unfinished/untested functionality.
 
 For Windows there is currently only installer for x86 32-bit architecture available - after installation it can be used with either 32-bit or 64-bit Java.
 
-For Mac OS there is installation file (dmg image) available.
+For macOS there is installation file (dmg image) available.
 
 For some Linux variants there are Debian and RPM packages available.
 
-Alternativelly, or for other operating systems, please use general ZIP variant / file.
+Alternatively, or for other operating systems, please use general ZIP variant / file. You'll need to extract content of the file into directory of your choice. This action is different on various operating systems - please search on the Internet for instructions on how to do this step on your operating system.
+
+### Installation on Windows
+
+@EDITOR
 
 Installation package for Windows is typical wizard dialog (created with Nullsoft NSIS tool).
 
@@ -132,21 +137,33 @@ Specify in which directory you want to install the application or use default.
 
 ![Installer - Step 3](images/bined_windows_installer-3.png)
 
-Installation on Mac OS requires preexisting Java installation.
+### Installation on macOS
 
-Download and open DMG file.
+@EDITOR
+
+Installation on macOS requires preexisting Java installation.
+
+Download and open DMG file. Image should be mounted and installation process should start.
 
 ![Installation - Step 1](images/bined_macos_install.png)
 
-Agree to application license.
+To proceed with installation, agree to application license terms.
 
 ![Installation - Step 2](images/bined_macos_install-2.png)
 
-Drag&Drop BinEd to Applications to perform installation.
+Drag&amp;Drop BinEd to Applications (from left to right) to perform installation.
+
+Depending on the version of your system, you will encounter error when trying to execute the application. 
 
 ![Installation - Step 3](images/bined_macos_install-3.png)
 
-You might need to enable application execution, see: [MacHelp](https://support.apple.com/lv-lv/guide/mac-help/mh40616/mac)
+You'll need to add security exception in Mac System Settings / Privacy &amp; Security as this application is not available via App Store.
+
+Consult following page: [MacHelp](https://support.apple.com/lv-lv/guide/mac-help/mh40616/mac)
+
+### Installation on Linux
+
+@EDITOR
 
 Installation on Linux depends on the variant of the system. Some systems allow to perform the installation with simple execution of the downloaded file.
 
@@ -160,13 +177,11 @@ For RPM-based systems command might be:
 
     sudo rpm -i bined-*.rpm
 
-For the general ZIP variant you'll need to extract content of the file into directory of your choice. This action is different on various operating systems - please search on the Internet for instructions on how to do this step on your operating system.
-
 @NETBEANS-PLUGIN
 
 Choose one of the following options:
 
-* In Tools/Plugins in Available Plugins tab search for "bined"
+* In Tools/Plugins in Available Plugins tab search for "bined", check checkbox on the item and press install button
 * In Downloaded tab "Add Plugins" if you want to install downloaded .nbm file
 
 Plugin is available in NetBeans Plugin Portal:
@@ -181,8 +196,8 @@ Plugin is available for download on the project's website:
 
 Choose one of the following options:
 
-* In File/Settings/Plugins search for "bined" in Marketplace tab
-* Use "Install plugin from disk" from additional actions menu to install downloaded .zip file
+* In File/Settings/Plugins search for "bined" in Marketplace tab and press install button
+* Use "Install plugin from disk" from additional actions menu (cog-gear icon) to install downloaded .zip file
 * Unzip downloaded file into plugins directory to make it part of the IDE installation
 
 Plugin is available in JetBrains Marketplace:
@@ -225,7 +240,7 @@ Go to the directory where your application is installed.
 
 You can start `bined.exe` on MS Windows systems or on systems with Windows emulation installed - for example using [Wine](https://www.winehq.org/).
 
-`bined.sh` is a simple script which should work on Linux or Mac OSX systems. It might be necessary to assign execution bit on the file (for example via `chmod +x bined.sh` command).
+`bined.sh` is a simple script which should work on Linux or macOS systems. It might be necessary to assign execution bit on the file (for example via `chmod +x bined.sh` command).
 
 On some systems it might be also possible to execute `bined.jar` depending on how and which variant of the Java is installed.
 
@@ -254,7 +269,7 @@ In IntelliJ-based IDE:
 
 * Use "Open as Binary" action in toolbar of "File/Open" dialog or "Open In/Binary Editor" in project files context menu
 * Use "View as Binary" action in context menu in variables/debug window
-* Associate file extension with Binary File file type in Options/Editor/File Types
+* Associate file extension with "Binary File" file type in Options/Editor/File Types
 * Use "Byte-to-byte compare" in Compare files dialog
 * Use "Edit as Binary" in column context menu in DB view
 
@@ -316,6 +331,7 @@ File menu contains actions to handle basic work with files:
 * Save as action allows saving copy of the active document as a new file
 * ~~Print action~~ - see. [print document](#print-document)
 * Properties action shows properties dialog - see. tools section
+* Reload content of the file from source
 
 ![Edit Menu](images/edit_menu.png)
 
@@ -324,7 +340,7 @@ Edit menu contains actions related to document editing and navigation:
 * Undo / redo actions
 * Area selection and clipboard operations
 * Find and replace actions
-* Tools related to editing and navigation
+* Tools related to editing, navigation and bookmark
 
 ![View Menu](images/view_menu.png)
 
@@ -511,6 +527,37 @@ Use this action to specify exact selection range:
 
 You can specify position relative to current position, start or end of the document.
 Position can be specified in octal, decimal or hexadecimal base.
+
+## Clipboard Content
+
+Tool to show available content currently stored in system clipboard.
+
+It provides list of available data flavors (variants of data representation) and allows to show available information about content.
+
+![Clipboard Content Dialog](images/clipboard_content_dialog.png)
+
+## Bookmarks
+
+Bookmarks allow to save specific position / ranges and mark them with color.
+
+First 10 bookmark records are available for quick access, so that they can be set, cleared and jump to with keyboard shortcuts.
+
+Bookmark functionality is available in main menu and provides list of quick access bookmarks to jump to and access to bookmarks manager.
+
+    Menu / Edit / Bookmark
+
+Bookmarks manager allows to edit bookmark records:
+
+* Set start/end position and length
+* Assign color to highlight background for specific bookmark
+
+![Bookmarks Manager Dialog](images/bookmarks_manager_dialog.png)
+
+First 10 bookmark records have assigned keyboard shortcuts for activation:
+
+* Ctrl/Meta 0..9 - jump to bookmark's start position
+* Ctrl/Meta+Alt 0..9 - replaces bookmark to current cursor position
+* Ctrl/Meta+Alt+Shift 0..9 - clears bookmark
 
 ## Find or Replace Data
 
