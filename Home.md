@@ -2,37 +2,35 @@
 
 @EDITOR
 
-BinEd is free and open source hexadecimal stand-alone viewer/editor written in Java.
+BinEd is free and open source stand-alone hex viewer/editor written in Java.
 
 @NETBEANS-PLUGIN
 
-Binary/hexadecimal editor plugin for [NetBeans IDE and NetBeans Platform</a> written in Java](https://netbeans.apache.org/).
+Binary/hex editor plugin for [NetBeans IDE and NetBeans Platform</a> written in Java](https://netbeans.apache.org/).
 
 @INTELLIJ-PLUGIN
 
-Binary/hexadecimal editor plugin for [IntelliJ Idea IDE](https://www.jetbrains.com/idea/) and other IDEs based on IntelliJ Platform from [JetBrains](https://www.jetbrains.com/) written in Java.
+Binary/hex editor plugin for [IntelliJ Idea IDE](https://www.jetbrains.com/idea/) and other IDEs based on IntelliJ Platform from [JetBrains](https://www.jetbrains.com/) written in Java.
 
 @ECLIPSE-PLUGIN
 
-Binary/hexadecimal editor plugin for [Eclipse IDE](https://www.eclipse.org/) written in Java.
+Binary/hex editor plugin for [Eclipse IDE](https://www.eclipse.org/) written in Java.
 
 @AUTOPSY-PLUGIN
 
-Binary/hexadecimal plugin for [Autopsy digital forensics platform](https://sleuthkit.org/autopsy/) written in Java.
+Binary/hex plugin for [Autopsy digital forensics platform](https://sleuthkit.org/autopsy/) written in Java.
 
 @ALL
 
 # Features
 
-* Data as hexadecimal codes and text preview
-* Insert and overwrite edit modes
-* Support for selection and clipboard actions
-* Support for showing unprintable/whitespace characters
-* Support for undo/redo
-* Support for charset/encoding selection
+* Visualize data as numerical (hexadecimal) codes and text representation
 * Codes can be also binary, octal or decimal
+* Support for Unicode, UTF-8 and other charsets
+* Insert and overwrite edit modes
 * Searching for text / hexadecimal code with matching highlighting
-* Support for huge files - only changes are stored in memory
+* Support for undo/redo
+* Support for files with size up to exabytes
 
 # Application
 
@@ -63,6 +61,12 @@ Example look of the application's GUI:
 For other variants please visit project's website:
 
 [https://bined.exbin.org](https://bined.exbin.org)
+
+## License
+
+Project uses Apache License 2.0, see:
+
+[https://www.apache.org/licenses/LICENSE-2.0](https://www.apache.org/licenses/LICENSE-2.0)
 
 ## Requirements
 
@@ -151,13 +155,13 @@ To proceed with installation, agree to application license terms.
 
 ![Installation - Step 2](images/bined_macos_install-2.png)
 
-Drag&amp;Drop BinEd to Applications (from left to right) to perform installation.
+Drag&Drop BinEd to Applications (from left to right) to perform installation.
 
 Depending on the version of your system, you will encounter error when trying to execute the application. 
 
 ![Installation - Step 3](images/bined_macos_install-3.png)
 
-You'll need to add security exception in Mac System Settings / Privacy &amp; Security as this application is not available via App Store.
+You'll need to add security exception in Mac System Settings / Privacy & Security as this application is not available via App Store.
 
 Consult following page: [MacHelp](https://support.apple.com/lv-lv/guide/mac-help/mh40616/mac)
 
@@ -277,7 +281,7 @@ In IntelliJ-based IDE:
 
 In Eclipse IDE:
 
-* Use "Open With/BinEd Binary/Hexadecimal Editor" action in project explorer context menu
+* Use "Open With/BinEd Binary/Hex Editor" action in project explorer context menu
 * Use "View as Binary" in Variables window
 
 @AUTOPSY-PLUGIN
@@ -876,9 +880,3 @@ As the project is free and open source, you can participate in the development i
 * Modify source codes of the editor and provide PR on GitHub
 
 See. [https://bined.exbin.org/?participate](https://bined.exbin.org/?participate) for more details.
-
-## License
-
-Project uses Apache License 2.0, see:
-
-[https://www.apache.org/licenses/LICENSE-2.0](https://www.apache.org/licenses/LICENSE-2.0)
