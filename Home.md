@@ -264,8 +264,9 @@ Usage: `bined <options> <file>`
 
 In NetBeans IDE:
 
-* Use "Open as Binary" action in main "File" menu or in project files context menu.
-* Use "View as Binary" action in context menu in variables/debug window.
+* Use "Open as Binary" action in main "File" menu or in project files Tools context menu
+* Use "View as Binary" action in context menu in variables/debug window
+* Open file with extension "bin" or use Open As/Binary File (BinEd plugin)
 
 @INTELLIJ-PLUGIN
 
@@ -532,14 +533,6 @@ Use this action to specify exact selection range:
 You can specify position relative to current position, start or end of the document.
 Position can be specified in octal, decimal or hexadecimal base.
 
-## Clipboard Content
-
-Tool to show available content currently stored in system clipboard.
-
-It provides list of available data flavors (variants of data representation) and allows to show available information about content.
-
-![Clipboard Content Dialog](images/clipboard_content_dialog.png)
-
 ## Bookmarks
 
 Bookmarks allow to save specific position / ranges and mark them with color.
@@ -606,7 +599,27 @@ Data will be inserted or will replace previous data depending on the current edi
 
 ![Insert Data Dialog](images/insert_data_dialog.png)
 
-Length can be specified in octal, decimal or hexadecimal base.
+On left side there is list of available operations and on right side there are additional parameters and  output preview.
+
+## Convert Data Action
+
+Use this action to convert selected data or whole content into different form:
+
+@EDITOR
+
+    Menu / Edit / Convert Data
+
+@!EDITOR
+
+    Context Menu / Convert Data
+
+@ALL
+
+Data will be converted and replace previous data or into clipboard / new window.
+
+![Convert Data Dialog](images/convert_data_dialog.png)
+
+On left side there is list of available operations and on right side there are additional parameters and  output preview.
 
 ## Compare Files Action
 
@@ -618,11 +631,27 @@ Use this action to compare content of two files:
 
 @!EDITOR
 
-    Context Menu / Compare Files
+    Context Menu / Tools / Compare Files
 
 @ALL
 
-![Insert Data Dialog](images/compare_files_dialog.png)
+![Compare Files Dialog](images/compare_files_dialog.png)
+
+## Clipboard Content
+
+Tool to show available content currently stored in system clipboard.
+
+It provides list of available data flavors (variants of data representation) and allows to show available information about content.
+
+![Clipboard Content Dialog](images/clipboard_content_dialog.png)
+
+## Drag and Drop Content
+
+Tool to show available content transferred by drag & drop operation.
+
+It provides list of available data flavors (variants of data representation) and allows to show available information about content.
+
+![Drag and Drop Content Dialog](images/dragdrop_content_dialog.png)
 
 ## Print Document
 
