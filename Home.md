@@ -72,7 +72,7 @@ Project uses Apache License 2.0, see:
 
 @EDITOR
 
-Application can be executed on any platform supported by Java 8, including Microsoft Windows, macOS, variants of Linux or BSD and application should have the same minimum requirements as Java. It should be also ok to use any newer version of the Java. DMG installer for macOS requires Java 11. 
+Application can be executed on any platform supported by Java 8, including Microsoft Windows, macOS, variants of Linux or BSD and application should have the same minimum requirements as Java. It should be also ok to use any newer version of the Java.
 
 For instruction on how to install Java on your operating system please search on Internet or visit:
 
@@ -124,6 +124,10 @@ For macOS there is installation file (dmg image) available.
 For some Linux variants there are Debian and RPM packages available.
 
 Alternatively, or for other operating systems, please use general ZIP variant / file. You'll need to extract content of the file into directory of your choice. This action is different on various operating systems - please search on the Internet for instructions on how to do this step on your operating system.
+
+You can also run limited version in modern web browser using [CheerpJ](https://labs.leaningtech.com/cheerpj):
+
+[https://bined.exbin.org/editor/web](https://bined.exbin.org/editor/web)
 
 ### Installation on Windows
 
@@ -258,7 +262,8 @@ Usage: `bined <options> <file>`
 
 `--help` parameter to see available commands  
 `-multi_file` forces multi file / tab switching mode  
-`-single_file` forces single file mode
+`-single_file` forces single file mode  
+`--fullscreen` forces full screen mode  
 
 @NETBEANS-PLUGIN
 
@@ -345,7 +350,7 @@ Edit menu contains actions related to document editing and navigation:
 * Undo / redo actions
 * Area selection and clipboard operations
 * Find and replace actions
-* Tools related to editing, navigation and bookmark
+* Tools related to editing, navigation, bookmarking and macro support
 
 ![View Menu](images/view_menu.png)
 
@@ -353,6 +358,10 @@ View menu allows adjusting various options related to displaying properties:
 
 * Toggle visibility of the sections of the main window
 * View options for code area - see. [view options](#view-options)
+
+Tools menu provides additional actions like file compare and clipboard/item dragging content tools.
+
+Help menu provides information about application and access to help / manual content included with application or available online.
 
 ## Toolbar
 
@@ -399,7 +408,7 @@ Status bar is bottom section of the main window.
 
 ![Status Bar](images/status_bar.png)
 
-It has following 5 sections - from left to right.
+It has following 5 sections - from left to right:
 
 ### Current Encoding
 
@@ -413,7 +422,7 @@ Shows document size in specific code type and in brackets difference to size of 
 
 If there is selection active in the document then it shows size of the selection to size of the document.
 
-Tooltip shows document size in all three code types.
+Tooltip shows document size in three numeral systems of base 8, 10 and 16.
 
 ![Status Bar](images/document_size_tooltip.png)
 
@@ -425,7 +434,7 @@ Shows current position of the cursor in the document as position in the document
 
 If there is selection active in the document then it shows start and end position of the selection.
 
-Tooltip shows cursor position in all three code types.
+Tooltip shows cursor position in three numeral systems of base 8, 10 and 16.
 
 Popup menu allows selecting code type or to copy the value.
 
@@ -533,29 +542,6 @@ Use this action to specify exact selection range:
 You can specify position relative to current position, start or end of the document.
 Position can be specified in octal, decimal or hexadecimal base.
 
-## Bookmarks
-
-Bookmarks allow to save specific position / ranges and mark them with color.
-
-First 10 bookmark records are available for quick access, so that they can be set, cleared and jump to with keyboard shortcuts.
-
-Bookmark functionality is available in main menu and provides list of quick access bookmarks to jump to and access to bookmarks manager.
-
-    Menu / Edit / Bookmark
-
-Bookmarks manager allows to edit bookmark records:
-
-* Set start/end position and length
-* Assign color to highlight background for specific bookmark
-
-![Bookmarks Manager Dialog](images/bookmarks_manager_dialog.png)
-
-First 10 bookmark records have assigned keyboard shortcuts for activation:
-
-* Ctrl/Meta 0..9 - jump to bookmark's start position
-* Ctrl/Meta+Alt 0..9 - replaces bookmark to current cursor position
-* Ctrl/Meta+Alt+Shift 0..9 - clears bookmark
-
 ## Find or Replace Data
 
 Use this action to find specific text or sequence of codes:
@@ -620,6 +606,54 @@ Data will be converted and replace previous data or into clipboard / new window.
 ![Convert Data Dialog](images/convert_data_dialog.png)
 
 On left side there is list of available operations and on right side there are additional parameters and  output preview.
+
+## Bookmarks
+
+Bookmarks allow to save specific position / range and mark them with color.
+
+Bookmark functionality is accessible in main edit menu and provides list of quick access bookmarks to jump to and access to bookmarks manager.
+
+    Menu / Edit / Bookmark
+
+First 10 bookmark records are available for quick access, so that they can be set, cleared and jump to with keyboard shortcuts.
+
+* Ctrl/Meta 0..9 - jump to bookmark's start position
+* Ctrl/Meta+Alt 0..9 - replaces bookmark to current cursor position
+* Ctrl/Meta+Alt+Shift 0..9 - clears bookmark
+
+Bookmarks manager allows to edit all bookmark records:
+
+* Set start/end position and length
+* Assign color to highlight background for specific bookmark
+
+![Bookmarks Manager Dialog](images/bookmarks_manager_dialog.png)
+
+## Macro
+
+Support for macro operations allows to execute sequence of operations with single action.
+
+Macro functionality is accessible in main edit menu and provides list of first 10 macro records, actions to control action sequence recording and macro manager.
+
+    Menu / Edit / Macro
+
+Macro operation is sequence of steps available from fixed set of commands.
+
+Syntax of command is: commandname(parameter1, .. parameterX)
+
+Currently available commands are:
+
+* key-press(T, oN), enter-key, backspace-key, delete-key
+* caret-set, caret-move(D, oN)
+* clipboard-cut, clipboard-copy, clipboard-copy-as-code, clipboard-paste, clipboard-paste-from-code, clipboard-delete
+* selection-set, selection-update(D, oN), selection-select-all, selection-clear
+* edit-operation-change
+* search-find-text(T), search-find-again
+
+Parameters can be number, text string or direction (UP, DOWN, LEFT, RIGHT, PAGE_UP, PAGE_DOWN, ROW_START, ROW_END, DOC_START, DOC_END, SWITCH_SECTION), some parameters are optional.
+
+Macro manager allows to edit steps of macro records.
+
+![Macro Manager Dialog](images/macro_manager_dialog.png)
 
 ## Compare Files Action
 
@@ -767,7 +801,7 @@ You can change font used in code area.
 
 @EDITOR
 
-	Menu / Tools / Set Font
+	Menu / View / Set Font
 
 @ALL
 
@@ -801,9 +835,13 @@ Active encoding can be either selected by popup menu or cycled through by single
 
 ![Options Dialog](images/options_dialog.png)
 
+Main section provides options for overall look of the application. Application supports languages switching depending appropriate language plugin is available.
+
+It's also possible to choose visual style of the application and tweak rendering options related to antialiasing and scaling.
+
 ## Code Area
 
-Code area options allows setting various options related to code area.
+Code area section allows setting various options related to code area.
 
 ![Code Area Options](images/code_area_options.png)
 
@@ -819,7 +857,7 @@ In default mode (0, 0) row positions will have as many digits as needed for curr
 
 ## Status Bar
 
-Options for status bar allows to set same options as available in popup menu actions in status bar.
+Section for status bar allows to set same options as available in popup menu actions in status bar.
 
 ![Code Area Options](images/status_bar_options.png)
 
