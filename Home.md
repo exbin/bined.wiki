@@ -16,6 +16,10 @@ Binary/hex editor plugin for [IntelliJ Idea IDE](https://www.jetbrains.com/idea/
 
 Binary/hex editor plugin for [Eclipse IDE](https://www.eclipse.org/) written in Java.
 
+@JEDIT-PLUGIN
+
+Binary/hex editor plugin for [jEdit](https://jedit.org/) written in Java.
+
 @AUTOPSY-PLUGIN
 
 Binary/hex plugin for [Autopsy digital forensics platform](https://sleuthkit.org/autopsy/) written in Java.
@@ -51,6 +55,10 @@ Example look of the application's GUI:
 @ECLIPSE-PLUGIN
 
 ![Plugin Screenshot](images/eclipse_plugin_screenshot.png)
+
+@JEDIT-PLUGIN
+
+![Plugin Screenshot](images/jedit_plugin_screenshot.png)
 
 @AUTOPSY-PLUGIN
 
@@ -100,6 +108,10 @@ Limitations:
 
 * Using Swing GUI wrapping in SWT dialogs - it doesn't fit native look and feel and have various rendering issues depending on system / java version
 * Poor integration
+
+@JEDIT-PLUGIN
+
+Plugin tested with jEdit 5.6.0.
 
 @AUTOPSY-PLUGIN
 
@@ -232,6 +244,14 @@ Plugin is available for download on the project's website:
 
 [https://bined.exbin.org/eclipse-plugin](https://bined.exbin.org/eclipse-plugin)
 
+@JEDIT-PLUGIN
+
+Unzip jar file from downloaded zip file into jars directory of your jEdit installation.
+
+Plugin is available for download on the project's website:
+
+[https://bined.exbin.org/jedit-plugin](https://bined.exbin.org/jedit-plugin)
+
 @AUTOPSY-PLUGIN
 
 In Tools/Plugins in Downloaded tab "Add Plugins" if you want to install downloaded .nbm file.
@@ -289,6 +309,10 @@ In Eclipse IDE:
 
 * Use "Open With/BinEd Binary/Hex Editor" action in project explorer context menu
 * Use "View as Binary" in Variables window
+
+@JEDIT-PLUGIN
+
+* Use Plugins/Bined/Edit File.
 
 @AUTOPSY-PLUGIN
 
