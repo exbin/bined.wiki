@@ -24,6 +24,10 @@ Binary/hex editor plugin for [jEdit](https://jedit.org/) written in Java.
 
 Binary/hex plugin for [Autopsy digital forensics platform](https://sleuthkit.org/autopsy/) written in Java.
 
+@GHIDRA-EXTENSION
+
+Binary/hex plugin for [Ghidra SRE](https://ghidra-sre.org/) written in Java.
+
 @ALL
 
 # Features
@@ -63,6 +67,10 @@ Example look of the application's GUI:
 @AUTOPSY-PLUGIN
 
 ![Plugin Screenshot](images/autopsy_plugin_screenshot.png)
+
+@GHIDRA-EXTENSION
+
+![Extension Screenshot](images/ghidra_extension_screenshot.png)
 
 @ALL
 
@@ -118,6 +126,12 @@ Plugin tested with jEdit 5.6.0.
 Plugin requires SleuthKit Autopsy Platform to run.
 
 Current stable version was tested with Autopsy 4.20.0.
+
+@GHIDRA-EXTENSION
+
+Extension requires Ghidra Software Reverse Engineering Suite 10.4 or newer to run.
+
+Current stable version was tested with Ghidra 10.4.
 
 ## Installation
 
@@ -256,6 +270,10 @@ Plugin is available for download on the project's website:
 
 In Tools/Plugins in Downloaded tab "Add Plugins" if you want to install downloaded .nbm file.
 
+@GHIDRA_EXTENSION
+
+Use "File/Install Extensions" in project window or unzip jar file from downloaded zip file into Ghidra/Extensions directory of your Ghidra installation.
+
 ## How to Use
 
 @EDITOR
@@ -320,6 +338,13 @@ In Autopsy:
 
 * New "BinEd" tab is available in Data Content Viewers section.
 * Use "Open as Binary" action in main "Tools" menu.
+
+@GHIDRA-EXTENSION
+
+In Autopsy:
+
+* Create new tool and select Bined Extension for it
+* Show BinEd window using BinEd toolbar action
 
 @ALL
 
