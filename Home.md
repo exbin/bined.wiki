@@ -6,7 +6,7 @@ BinEd is free and open source stand-alone hex viewer/editor written in Java.
 
 @NETBEANS-PLUGIN
 
-Binary/hex editor plugin for [NetBeans IDE and NetBeans Platform</a> written in Java](https://netbeans.apache.org/).
+Binary/hex editor plugin for [NetBeans IDE and NetBeans Platform](https://netbeans.apache.org/) written in Java.
 
 @INTELLIJ-PLUGIN
 
@@ -252,7 +252,7 @@ Choose one of the following options:
 
 Plugin is available in Eclipse Marketplace:
 
-[https://marketplace.eclipse.org/content/bined-binaryhexadecimal-editor](https://marketplace.eclipse.org/content/bined-binaryhexadecimal-editor)
+[https://marketplace.eclipse.org/content/bined-binaryhex-editor](https://marketplace.eclipse.org/content/bined-binaryhex-editor)
 
 Plugin is available for download on the project's website:
 
@@ -260,7 +260,13 @@ Plugin is available for download on the project's website:
 
 @JEDIT-PLUGIN
 
-Unzip jar file from downloaded zip file into jars directory of your jEdit installation.
+You can install plugin via Plugins/Plugins Manager in jEdit application. 
+
+Plugin is also listed in jEdit Plugins page:
+
+[http://plugins.jedit.org/plugins/?BinEd](http://plugins.jedit.org/plugins/?BinEd)
+
+For manual installation unzip files from downloaded zip file into jars directory of your jEdit installation.
 
 Plugin is available for download on the project's website:
 
@@ -739,6 +745,31 @@ It provides list of available data flavors (variants of data representation) and
 ## Print Document
 
 ~~Not available~~
+
+## Addon Manager
+
+@EDITOR
+
+Addon manager allows to extend application with some additional functionality which is available in the form of separate addon modules.
+
+![Addon Manager Dialog](images/addon_manager_dialog.png)
+
+First tab connects to on-line addon catalog and lists available not yet installed addons. Second tab lists existing installed modules of the application and allows to update them if update is available or to remove previously installed addons.
+
+To perform change operation press buttons available under addon description or use checkbox to select multiple addons for single operation.
+
+If update is available, Update All button will be available.
+
+![Addon Operation Dialog](images/addon_operation_dialog.png)
+
+To install or update one or more addons, update dialog with multiple steps is used with following order:
+
+* List what operations will be performed
+* List additional licenses which need to be approved for installation (optional)
+* Performs download of needed files from catalog or other sources (optional)
+* Shows whether operation was successful
+
+Currently restart is needed to activate downloaded addons.
 
 # Debug View
 
