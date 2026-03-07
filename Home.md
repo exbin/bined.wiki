@@ -36,7 +36,7 @@ Binary/hex plugin for [Ghidra SRE](https://ghidra-sre.org/) written in Java.
 * Codes can be also binary, octal or decimal
 * Support for Unicode, UTF-8 and other charsets
 * Insert and overwrite edit modes
-* Searching for text / hexadecimal code with matching highlighting
+* Searching for text / hexadecimal code with matches highlighting
 * Support for undo/redo
 * Support for files with size up to exabytes
 
@@ -84,11 +84,13 @@ Project uses Apache License 2.0, see:
 
 [https://www.apache.org/licenses/LICENSE-2.0](https://www.apache.org/licenses/LICENSE-2.0)
 
+Additonal addons can use different licenses.
+
 ## Requirements
 
 @EDITOR
 
-Application can be executed on any platform supported by Java 8, including Microsoft Windows, macOS, variants of Linux or BSD and application should have the same minimum requirements as Java. It should be also ok to use any newer version of the Java.
+Application can be executed on any platform supported by Java 8 or later, including Microsoft Windows, macOS, variants of Linux or BSD and application should have the same minimum requirements as Java. It should be also ok to use any newer version of the Java.
 
 For instruction on how to install Java on your operating system please search on Internet or visit:
 
@@ -143,11 +145,11 @@ Application is available for download on the project's website:
 
 To get the file scroll down to the Downloads section. Please use stable version if you want to have less problematic experience, as development version can contain unfinished/untested functionality.
 
-For Windows there is currently only installer for x86 32-bit architecture available - after installation it can be used with either 32-bit or 64-bit Java.
+For Windows, only the 32-bit x86 architecture installer is currently available. After installation it can be used with either 32-bit or 64-bit Java.
 
-For macOS there is installation file (dmg image) available.
+For macOS, installation file (dmg image) is available.
 
-For some Linux variants there are Debian and RPM packages available.
+For some Linux variants there are Debian, RPM or FlatPak packages available.
 
 Alternatively, or for other operating systems, please use general ZIP variant / file. You'll need to extract content of the file into directory of your choice. This action is different on various operating systems - please search on the Internet for instructions on how to do this step on your operating system.
 
@@ -159,7 +161,7 @@ You can also run limited version in modern web browser using [CheerpJ](https://l
 
 @EDITOR
 
-Installation package for Windows is typical wizard dialog (created with Nullsoft NSIS tool).
+Installation package for Windows uses typical wizard dialog (created using Nullsoft Installer / NSIS tool).
 
 ![Installer - Step 1](images/bined_windows_installer.png)
 
@@ -365,9 +367,9 @@ BinEd is desktop application with typical layout.
 Application consists of (from top to bottom):
 
 * Window header with icon, application name and optionally name of the currently opened file
-* Main menu strip with menu items for working with file, data editing, view options, tools and application help
-* Toolbar strip with quick action buttons, optionally with captions
-* Optionally tab strip with currently opened files
+* Main menu stripe with menu items for working with file, data editing, view options, tools and application help
+* Toolbar stripe with quick action buttons, optionally with captions
+* Optionally tab stripe with currently opened files
 * Main data area, optionally with content parsing panel on right side
 * Optionally status bar showing currently selected encoding, cursor position and other states
 
@@ -377,7 +379,7 @@ Application consists of (from top to bottom):
 
 Application consists of (from top to bottom):
 
-* Toolbar strip with quick action buttons
+* Toolbar stripe with quick action buttons
 * Main data area, optionally with content parsing panel on right side
 * Optionally status bar showing currently selected encoding, cursor position and other states
 
@@ -385,7 +387,7 @@ Application consists of (from top to bottom):
 
 @EDITOR
 
-Main menu provides main access to available actions.
+Main menu provides access to various actions.
 
 ![File Menu](images/file_menu.png)
 
@@ -422,8 +424,13 @@ Help menu provides information about application and access to help / manual con
 
 Toolbar provides access to some of typically used actions.
 
+@EDITOR
+* Basic file actions
+* Undo / redo actions
+* Basic clipboard actions
+@ALL
 * You can toggle code type between binary, octal, decimal and hexadecimal
-* You can toggle visibility of unprintable characters
+* You can toggle visibility of nonprintable characters
 @!EDITOR
 * Action to open options dialog
 * Action to open online manual
@@ -442,26 +449,44 @@ Popup menu is available with actions which depends on which section of the code 
 
 Content parsing panel provides analysis of the data at the cursor position.
 
+When multiple panels are available, there's option to switch between them available.
+
 @EDITOR
 
 Parsing panel can be shown/hidden with:
 
     Menu / View / Show Parsing Panel
 
-@ALL
+### Basic Values Inspector
 
-Currently, only simple list of values is available. Values are updated when cursor in code area is moved.
+Basic values inspector provides simple list of values is available. Values are updated when cursor in code area is moved.
 
-It's possible to edit the values and overwrite content of the document on the cursor position with ENTER key.
+It's possible to edit the values and overwrite content of the document on the cursor position using ENTER key.
 
 Values panel supports options for big and little endian - this affects order of bytes for multibyte values.
-Support for signed and unsigned variants of some values - first bit is typically used for negativity sign.
+Support for signed and unsigned variants of some values - first bit is typically used for negative sign.
+
+### Pixel Map Inspector
+
+@ADDON org.exbin.framework.bined.inspector.pixelmap.BinedInspectorPixelMapModule
+
+Pixel map inspector provides capability to show content of the document as map of colored pixels.
+
+### Table Inspector
+
+@ADDON org.exbin.framework.bined.inspector.table.BinedInspectorTableModule
+
+Table inspector provides list of fields in the form of the table. List of the fields is customizable.
 
 ## Status Bar
 
-Status bar is bottom section of the main window.
+Status bar is bottom section of the main window and showing various information about currently active document.
 
 ![Status Bar](images/status_bar.png)
+
+When document has a selected area, status bar shows information specific to the selection.
+
+![Status Bar during selection](images/status_bar_selection.png)
 
 It has following 5 sections - from left to right:
 
@@ -552,9 +577,9 @@ Two modes are supported:
 * Insert mode
 * Overwrite mode
 
-In insert mode entering new codes or charaters inserts space at the current cursor position to insert new data. Inserting data from clipboard inserts this data at the current position (making additional space).
+In insert mode entering new codes or charaters adds space at the current cursor position to insert new data. Pasting data from clipboard inserts this data at the current position adding additional space.
 
-In overwrite mode data are replaced at the current cursor position. Inserting data from clipboards replaces data at the current position and only extends file if not enough space is available.
+In overwrite mode data are replaced at the current cursor position. Pasting data from clipboard replaces data at the current position and only extends file if not enough space is available.
 
 ## Undo Support
 
@@ -621,6 +646,42 @@ You can switch between multiple matches if found.
 Options button opens dialog with additional options:
 
 ![Find Text Dialog](images/find_text_dialog.png)
+
+## Copy As
+
+Use this action to copy selected data or whole document in the specific form:
+
+@EDITOR
+
+    Menu / Edit / Copy As
+
+@!EDITOR
+
+    Context Menu / Copy As
+
+@ALL
+
+Data will be converted and stored into clipboard / new window.
+
+![Copy As Dialog](images/copy_as_dialog.png)
+
+## Paste From
+
+Use this action to paste content of the clipboard into current document converting it from specific form:
+
+@EDITOR
+
+    Menu / Edit / Paste From
+
+@!EDITOR
+
+    Context Menu / Paste From
+
+@ALL
+
+Data will be converted and inserted or replaced into currently active document / new window.
+
+![Paste From Dialog](images/paste_from_dialog.png)
 
 ## Insert Data Action
 
@@ -856,13 +917,14 @@ In left side of the code area there are shown position in the file. It's possibl
 
 In hex code type codes above 10 are shown as characters A to F. You can choose if this codes will be upper or lower case.
 
-## Show Unprintable Characters
+## Show Nonprintable Characters
 
 Some characters don't have visual representation in the preview section. For example characters like:
 
 * Space characters
 * Tabulator character
 * Carriage return / new line characters
+* Other control characters
 
 This provides option to display substitute characters with different color instead to better visualize this particular characters.
 
@@ -911,9 +973,9 @@ Encodings can be filtered by name and/or country code.
 
 Active encoding can be either selected by popup menu or cycled through by single click in the status bar.
 
-# Options Dialog
+# Settings Dialog
 
-![Options Dialog](images/options_dialog.png)
+![Settings Dialog](images/settings_dialog.png)
 
 Main section provides options for overall look of the application. Application supports languages switching depending appropriate language plugin is available.
 
@@ -976,9 +1038,9 @@ If color is not specified, default color from current Look and Feel is used.
 
 @EDITOR
 
-Help for the application is available on the project's website and current version is also included with the application.
+Help for the application is currently available on the project's website.
 
-![Help Dialog](images/help_dialog.png)
+    Menu / Help / Online Help
 
 @!EDITOR
 
@@ -1026,4 +1088,4 @@ As the project is free and open source, you can participate in the development i
 * Report [an issue](https://github.com/exbin/bined/issues/new?labels=bug) or [suggest a feature](https://github.com/exbin/bined/issues/new?labels=enhancement) on GitHub
 * Modify source codes of the editor and provide PR on GitHub
 
-See. [https://bined.exbin.org/?participate](https://bined.exbin.org/?participate) for more details.
+See. [https://bined.exbin.org/?p=participate](https://bined.exbin.org/?p=participate) for more details.
